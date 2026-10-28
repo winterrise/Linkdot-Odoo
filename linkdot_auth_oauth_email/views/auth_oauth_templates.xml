@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- 有啟用的 OAuth 服務時，登入頁只留 OAuth 按鈕；管理者用 /web/login?password_login=1 以密碼登入 -->
+    <!-- 設定勾選「OAuth Login Only」且有啟用的 OAuth 服務時，登入頁只留 OAuth 按鈕；管理者用 /web/login?password_login=1 以密碼登入 -->
     <template id="login" inherit_id="web.login" name="OAuth only login">
         <!-- anchor: <input name="csrf_token"> inside the login form in web/views/webclient_templates.xml -->
         <xpath expr="//input[@name='csrf_token']" position="after">
-            <t t-set="linkdot_oauth_only" t-value="bool(providers) and request.params.get('password_login') != '1'"/>
+            <t t-set="linkdot_oauth_only" t-value="bool(providers) and request.params.get('password_login') != '1' and request.env['ir.config_parameter'].sudo().get_param('linkdot_auth_oauth_email.oauth_only')"/>
         </xpath>
         <xpath expr="//div[hasclass('field-login')]" position="attributes">
             <attribute name="t-if">not linkdot_oauth_only</attribute>

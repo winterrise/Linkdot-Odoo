@@ -75,6 +75,11 @@ class TestOAuthOnlyLoginPage(HttpCase):
 
         provider.write({'enabled': True, 'client_id': 'test-client-id'})
         page = self.url_open('/web/login').text
+        self.assertIn('name="password"', page, "by default the password form is shown next to OAuth")
+        self.assertIn('accounts.google.com', page)
+
+        self.env['res.config.settings'].create({'linkdot_oauth_only': True}).execute()
+        page = self.url_open('/web/login').text
         self.assertNotIn('name="password"', page)
         self.assertIn('accounts.google.com', page)
 
