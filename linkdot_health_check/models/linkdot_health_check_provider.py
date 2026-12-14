@@ -21,7 +21,7 @@ class LinkdotHealthCheckProvider(models.Model):
     offers_special = fields.Boolean(string='Special Health Check')
     note = fields.Text(string='Notes')
 
-    _sql_constraints = [
-        ('name_company_uniq', 'unique (name, company_id)',
-         "A medical institution with this name already exists."),
-    ]
+    _name_company_uniq = models.Constraint(
+        'unique (name, company_id)',
+        "A medical institution with this name already exists.",
+    )

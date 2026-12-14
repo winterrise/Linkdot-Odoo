@@ -143,7 +143,7 @@
                 <filter name="abnormal" string="Abnormal" domain="[('result', '=', 'abnormal')]"/>
                 <separator/>
                 <filter name="check_date" string="Check Date" date="check_date"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
                     <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
                     <filter name="group_type" string="Check Type" context="{'group_by': 'check_type'}"/>

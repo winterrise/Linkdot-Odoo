@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_linkdot_health_check_user,Health checks: employees see their own,model_linkdot_health_check,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_linkdot_health_check_officer,Health checks: officers manage all,model_linkdot_health_check,group_health_check_officer,crud,
+linkdot_health_check_rule_company,Health checks: multi-company,model_linkdot_health_check,,crud,"[('company_id', 'in', company_ids)]"
+access_linkdot_health_check_plan_wizard_officer,linkdot.health.check.plan.wizard.officer,model_linkdot_health_check_plan_wizard,group_health_check_officer,crud,
+access_linkdot_health_check_provider_user,linkdot.health.check.provider.user,model_linkdot_health_check_provider,base.group_user,r,
+access_linkdot_health_check_provider_manager,linkdot.health.check.provider.manager,model_linkdot_health_check_provider,group_health_check_manager,crud,
+linkdot_health_check_provider_rule_company,Medical institutions: multi-company,model_linkdot_health_check_provider,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_linkdot_health_check_employee_status_officer,linkdot.health.check.employee.status.officer,model_linkdot_health_check_employee_status,group_health_check_officer,r,
+linkdot_health_check_employee_status_rule_company,Employee health check status: multi-company,model_linkdot_health_check_employee_status,,crud,"[('company_id', 'in', company_ids)]"
+access_linkdot_health_check_report_user,Health check reports: employees see their own,model_linkdot_health_check_report,base.group_user,r,"[('check_id.employee_id.user_id', '=', user.id)]"
+access_linkdot_health_check_report_officer,Health check reports: officers see all,model_linkdot_health_check_report,group_health_check_officer,r,
+access_linkdot_health_check_report_manager,Health check reports: administrators read and delete all,model_linkdot_health_check_report,group_health_check_manager,rd,
+linkdot_health_check_report_rule_company,Health check reports: multi-company,model_linkdot_health_check_report,,crud,"[('company_id', 'in', company_ids)]"
+access_linkdot_health_check_report_upload_user,linkdot.health.check.report.upload.user,model_linkdot_health_check_report_upload,base.group_user,cru,

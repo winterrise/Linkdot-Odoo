@@ -39,7 +39,7 @@ class LinkdotHealthCheckReport(models.Model):
     def _get_drive_client(self):
         params = self.env['ir.config_parameter'].sudo()
         try:
-            return SharedDriveClient(params.get_param(PARAM_CREDENTIALS), params.get_param(PARAM_FOLDER))
+            return SharedDriveClient(params.get_str(PARAM_CREDENTIALS), params.get_str(PARAM_FOLDER))
         except DriveError as e:
             raise UserError(_("Google Drive is not set up for health check reports yet. "
                               "Please ask a Health Check Administrator. (%s)", e)) from e

@@ -1,5 +1,3 @@
-import base64
-
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
@@ -72,7 +70,7 @@ class LinkdotHealthCheckReportUpload(models.TransientModel):
                 vals['special_hazard'] = self.special_hazard
             check.write(vals)
         report = self.env['linkdot.health.check.report']._upload(
-            check, self.filename, base64.b64decode(self.file))
+            check, self.filename, self.file.content)
         # 檔案只留在雲端硬碟
         self.write({'file': False})
         return {

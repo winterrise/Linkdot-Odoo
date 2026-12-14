@@ -173,7 +173,7 @@ class LinkdotHealthCheck(models.Model):
             return users.filtered(lambda u: u.active and not u.share and company in u.company_ids
                                   and u != self.env.ref('base.user_root'))
 
-        return eligible(officer_group.users - manager_group.users) or eligible(manager_group.users)
+        return eligible(officer_group.user_ids - manager_group.user_ids) or eligible(manager_group.user_ids)
 
     def _schedule_reminders(self, activity_xmlid, date_deadline, note=None):
         """每位提醒對象各一筆待辦；已經有同類待辦的人不重複建立。"""

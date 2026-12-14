@@ -75,7 +75,7 @@
                 <filter name="no_record" string="No Record" domain="[('next_health_check_date', '=', False)]"/>
                 <separator/>
                 <filter name="missing_birthday" string="Missing Birthday" domain="[('birthday', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
                 </group>
             </search>

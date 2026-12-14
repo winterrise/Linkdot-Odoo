@@ -82,8 +82,8 @@ class TestReportUpload(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         params = cls.env['ir.config_parameter']
-        params.set_param('linkdot_health_check.drive_folder_id', ROOT)
-        params.set_param('linkdot_health_check.drive_credentials', '{"client_email": "odoo@proj.iam.gserviceaccount.com"}')
+        params.set_str('linkdot_health_check.drive_folder_id', ROOT)
+        params.set_str('linkdot_health_check.drive_credentials', '{"client_email": "odoo@proj.iam.gserviceaccount.com"}')
         cls.officer = new_test_user(
             cls.env, login='up_officer', groups='base.group_user,linkdot_health_check.group_health_check_officer')
         cls.manager = new_test_user(
@@ -109,7 +109,7 @@ class TestReportUpload(TransactionCase):
             Wizard = Wizard.with_context(default_check_id=vals.pop('check_id'))
         wizard = Wizard.create(dict({
             'check_date': date(2026, 10, 22),
-            'file': base64.b64encode(content),
+            'file': base64.b64encode(content).decode(),
             'filename': filename,
         }, **vals))
         wizard.action_upload()
@@ -184,7 +184,7 @@ class TestReportUpload(TransactionCase):
         with self.assertRaises(UserError):
             self._upload(self.staff_user)
         self.staff.barcode = '0013'
-        self.env['ir.config_parameter'].set_param('linkdot_health_check.drive_folder_id', '')
+        self.env['ir.config_parameter'].set_str('linkdot_health_check.drive_folder_id', '')
         with self.assertRaises(UserError):
             self._upload(self.staff_user)
         self.assertFalse(self.drive.uploads)
@@ -210,7 +210,7 @@ class TestReportUpload(TransactionCase):
         result = settings.action_health_check_test_drive()
         self.assertIn('Health Reports', result['params']['message'])
         settings.execute()
-        self.assertEqual(self.env['ir.config_parameter'].get_param('linkdot_health_check.drive_folder_id'), ROOT)
+        self.assertEqual(self.env['ir.config_parameter'].get_str('linkdot_health_check.drive_folder_id'), ROOT)
         settings = self.env['res.config.settings'].create({'health_check_drive_folder': 'WRONG'})
         with self.assertRaises(UserError):
             settings.action_health_check_test_drive()

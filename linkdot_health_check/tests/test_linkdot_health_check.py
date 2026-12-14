@@ -127,7 +127,7 @@ class TestLinkdotHealthCheck(TransactionCase):
         wizard = self.env['linkdot.health.check.plan.wizard'].with_user(self.officer).with_context(
             active_model='hr.employee', active_ids=(self.staff | self.other).ids,
         ).create({'scheduled_date': date(2026, 12, 1)})
-        self.assertEqual(wizard.employee_ids, self.staff | self.other)
+        self.assertEqual(wizard.employee_ids.ids, (self.staff | self.other).ids)
         action = wizard.action_schedule()
         checks = self.Check.browse(action['domain'][0][2])
         self.assertEqual(len(checks), 2)
@@ -174,7 +174,7 @@ class TestLinkdotHealthCheck(TransactionCase):
         wizard = self.env['linkdot.health.check.plan.wizard'].with_user(self.officer).with_context(
             active_model='linkdot.health.check.employee.status', active_ids=[self.staff.id],
         ).create({'scheduled_date': date(2026, 12, 1)})
-        self.assertEqual(wizard.employee_ids, self.staff)
+        self.assertEqual(wizard.employee_ids.ids, self.staff.ids)
 
     def _activities(self, check, xmlid):
         return check.activity_ids.filtered(lambda a: a.activity_type_id == self.env.ref(xmlid))
@@ -204,7 +204,7 @@ class TestLinkdotHealthCheck(TransactionCase):
 
     def test_reminder_users(self):
         company = self.env.company
-        managers = self.env.ref('linkdot_health_check.group_health_check_manager').users
+        managers = self.env.ref('linkdot_health_check.group_health_check_manager').user_ids
         self.assertEqual(self.Check._get_reminder_users(company), self.officer, "administrators are not reminded")
         other_company = self.env['res.company'].create({'name': 'Other Co'})
         new_test_user(self.env, login='hc_officer_other', company_id=other_company.id,

@@ -65,11 +65,8 @@ class HrEmployee(models.Model):
 
     @api.model
     def _get_health_check_reminder_days(self):
-        value = self.env['ir.config_parameter'].sudo().get_param('linkdot_health_check.reminder_days')
-        try:
-            return int(value) if value else DEFAULT_REMINDER_DAYS
-        except ValueError:
-            return DEFAULT_REMINDER_DAYS
+        # Odoo 20：get_int 在沒設定或不是整數時回傳預設值
+        return self.env['ir.config_parameter'].sudo().get_int('linkdot_health_check.reminder_days', DEFAULT_REMINDER_DAYS)
 
     def action_open_health_checks(self):
         self.ensure_one()

@@ -7,7 +7,9 @@ class LinkdotHealthCheckPlanWizard(models.TransientModel):
     _name = 'linkdot.health.check.plan.wizard'
     _description = 'Schedule Health Checks'
 
-    employee_ids = fields.Many2many('hr.employee', string='Employees', required=True)
+    # Odoo 20 寫入 Many2many 時會檢查能否讀取對方記錄；健康管理人員刻意沒有 HR 權限、讀不到 hr.employee，
+    # 所以改用公開版員工（id 與 hr.employee 相同）
+    employee_ids = fields.Many2many('hr.employee.public', string='Employees', required=True)
     check_type = fields.Selection(CHECK_TYPES, string='Check Type', required=True, default='general')
     special_hazard = fields.Char(string='Special Hazardous Work')
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company)
@@ -28,8 +30,9 @@ class LinkdotHealthCheckPlanWizard(models.TransientModel):
         self.ensure_one()
         Check = self.env['linkdot.health.check']
         # 同一位員工若已有同類型、尚未完成的健檢，就沿用那一筆，不重複建立
+        employee_ids = self.employee_ids.ids
         existing = Check.search([
-            ('employee_id', 'in', self.employee_ids.ids),
+            ('employee_id', 'in', employee_ids),
             ('check_type', '=', self.check_type),
             ('state', 'in', ('draft', 'scheduled')),
         ])
@@ -41,9 +44,10 @@ class LinkdotHealthCheckPlanWizard(models.TransientModel):
             'state': 'scheduled',
         }
         existing.write(vals)
+        existing_ids = set(existing.employee_id.ids)
         checks = existing | Check.create([
-            dict(vals, employee_id=employee.id)
-            for employee in self.employee_ids - existing.employee_id
+            dict(vals, employee_id=employee_id)
+            for employee_id in employee_ids if employee_id not in existing_ids
         ])
         return {
             'type': 'ir.actions.act_window',

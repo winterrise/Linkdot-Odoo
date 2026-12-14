@@ -1,14 +1,15 @@
 {
     'name': 'Employee Health Checks',
-    'version': '18.0.1.4.0',
+    'version': '20.0.1.4.0',
     'category': 'Human Resources/Employees',
     'summary': 'Track employee health checks (pre-employment, general, special) per the Taiwan Labor Health Protection Rules',
     'author': 'Linkdot',
     'license': 'LGPL-3',
     'depends': ['hr', 'mail'],
+    'external_dependencies': {'python': ['google-auth', 'google-api-python-client']},
     'data': [
         'security/linkdot_health_check_security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/mail_activity_type_data.xml',
         'data/ir_cron_data.xml',
         'wizard/linkdot_health_check_report_upload_views.xml',

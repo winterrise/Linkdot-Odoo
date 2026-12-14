@@ -44,13 +44,15 @@ class LinkdotHealthCheckEmployeeStatus(models.Model):
                 SELECT e.id,
                        e.id AS employee_id,
                        e.name,
-                       e.department_id,
-                       e.job_title,
+                       v.department_id,
+                       v.job_title,
                        e.birthday,
                        e.company_id,
                        e.last_health_check_date,
                        e.next_health_check_date
                   FROM hr_employee e
+                  -- Odoo 20：部門、職稱在員工的「版本」（hr.version）上，取目前有效的那一版
+                  LEFT JOIN hr_version v ON v.id = e.current_version_id
                  WHERE e.active
             )""" % self._table)
 
