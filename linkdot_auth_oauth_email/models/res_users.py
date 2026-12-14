@@ -26,7 +26,7 @@ class ResUsers(models.Model):
 
     @api.model
     def _linkdot_get_oauth_allowed_domains(self):
-        value = self.env['ir.config_parameter'].sudo().get_param(ALLOWED_DOMAINS_PARAM) or ''
+        value = self.env['ir.config_parameter'].sudo().get_str(ALLOWED_DOMAINS_PARAM)
         return {d.strip().lower().lstrip('@') for d in value.split(',') if d.strip()}
 
     @api.model

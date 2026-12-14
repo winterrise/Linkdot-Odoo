@@ -4,12 +4,13 @@
     <template id="login" inherit_id="web.login" name="OAuth only login">
         <!-- anchor: <input name="csrf_token"> inside the login form in web/views/webclient_templates.xml -->
         <xpath expr="//input[@name='csrf_token']" position="after">
-            <t t-set="linkdot_oauth_only" t-value="bool(providers) and request.params.get('password_login') != '1' and request.env['ir.config_parameter'].sudo().get_param('linkdot_auth_oauth_email.oauth_only')"/>
+            <t t-set="linkdot_oauth_only" t-value="bool(providers) and request.params.get('password_login') != '1' and request.env['ir.config_parameter'].sudo().get_bool('linkdot_auth_oauth_email.oauth_only')"/>
         </xpath>
         <xpath expr="//div[hasclass('field-login')]" position="attributes">
             <attribute name="t-if">not linkdot_oauth_only</attribute>
         </xpath>
-        <xpath expr="//input[@name='password']/.." position="attributes">
+        <!-- Odoo 20：密碼的標籤與輸入框都包在 o_caps_lock_warning 裡 -->
+        <xpath expr="//div[hasclass('o_caps_lock_warning')]" position="attributes">
             <attribute name="t-if">not linkdot_oauth_only</attribute>
         </xpath>
         <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit']" position="attributes">
@@ -20,7 +21,8 @@
         </xpath>
     </template>
 
-    <template id="providers" inherit_id="auth_oauth.providers" name="OAuth only: no separator">
+    <!-- Odoo 20：「- or -」分隔線在 web.login_oauth（各種登入按鈕共用的清單）裡 -->
+    <template id="providers" inherit_id="web.login_oauth" name="OAuth only: no separator">
         <xpath expr="//em" position="attributes">
             <attribute name="t-if">not linkdot_oauth_only</attribute>
         </xpath>

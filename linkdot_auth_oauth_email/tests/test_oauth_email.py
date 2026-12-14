@@ -10,9 +10,9 @@ class TestOAuthEmailSignin(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].set_param('linkdot_auth_oauth_email.allowed_domains', 'example.com')
+        cls.env['ir.config_parameter'].set_str('linkdot_auth_oauth_email.allowed_domains', 'example.com')
         # 不允許自行註冊，對應不到帳號時官方流程必須拒絕
-        cls.env['ir.config_parameter'].set_param('auth_signup.invitation_scope', 'b2b')
+        cls.env['ir.config_parameter'].set_str('auth_signup.invitation_scope', 'b2b')
         cls.provider = cls.env.ref('auth_oauth.provider_google')
         cls.user = new_test_user(cls.env, login='staff@example.com', groups='base.group_user')
         cls.Users = cls.env['res.users'].sudo()
@@ -43,7 +43,7 @@ class TestOAuthEmailSignin(TransactionCase):
             self._signin(email='someone@gmail.com')
 
     def test_empty_allowed_domains_disables_binding(self):
-        self.env['ir.config_parameter'].set_param('linkdot_auth_oauth_email.allowed_domains', '')
+        self.env['ir.config_parameter'].set_str('linkdot_auth_oauth_email.allowed_domains', '')
         with self.assertRaises(AccessDenied):
             self._signin()
 
