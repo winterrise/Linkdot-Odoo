@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_linkdot_hr104_sync_log_system,linkdot.hr104.sync.log system,model_linkdot_hr104_sync_log,base.group_system,rd,
+access_linkdot_hr104_sync_log_hr_manager,linkdot.hr104.sync.log hr manager,model_linkdot_hr104_sync_log,hr.group_hr_manager,r,

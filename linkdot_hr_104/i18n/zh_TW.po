@@ -1,0 +1,433 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkdot_hr_104
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 03:46+0000\n"
+"PO-Revision-Date: 2026-12-14 03:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid ""
+"%(name)s: user %(login)s already belongs to another employee; not linked."
+msgstr "%(name)s：使用者 %(login)s 已屬於另一位員工，未連結。"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "%(name)s: user %(login)s is not a single internal user; not linked."
+msgstr "%(name)s：使用者 %(login)s 不是唯一的內部使用者，未連結。"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "%(name)s: user %(login)s was archived by hand; not reactivated."
+msgstr "%(name)s：使用者 %(login)s 是手動封存的，未重新啟用。"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "%s: 104 returned no profile; only the list data was updated."
+msgstr "%s：104 沒有回傳完整檔案，只更新了清單上的資料。"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "%s: no company email in 104, so no user was created."
+msgstr "%s：104 裡沒有公司 Email，未建立使用者。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_config_settings__linkdot_hr104_api_key
+msgid "104 API Key"
+msgstr "104 API 金鑰"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_department__linkdot_hr104_id
+msgid "104 Department ID"
+msgstr "104 部門 ID"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__linkdot_hr104_id
+msgid "104 Employee ID"
+msgstr "104 員工 ID"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__linkdot_hr104_emp_no
+msgid "104 Employee Number"
+msgstr "104 員工編號"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.view_employee_form
+msgid "104 HRM"
+msgstr "104 企業大師"
+
+#. module: linkdot_hr_104
+#: model:ir.module.module,shortdesc:base.module_linkdot_hr_104
+msgid "104 HRM Employee Sync"
+msgstr "104 企業大師員工同步"
+
+#. module: linkdot_hr_104
+#: model:ir.model,name:linkdot_hr_104.model_linkdot_hr104_sync
+msgid "104 HRM Sync"
+msgstr "104 企業大師同步"
+
+#. module: linkdot_hr_104
+#: model:ir.model,name:linkdot_hr_104.model_linkdot_hr104_sync_log
+msgid "104 HRM Sync Log"
+msgstr "104 企業大師同步紀錄"
+
+#. module: linkdot_hr_104
+#: model:ir.actions.act_window,name:linkdot_hr_104.action_linkdot_hr104_sync_log
+#: model:ir.ui.menu,name:linkdot_hr_104.menu_linkdot_hr104_sync_log
+msgid "104 Sync Logs"
+msgstr "104 同步紀錄"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/res_config_settings.py:0
+msgid "104 lists %(count)s companies: %(names)s"
+msgstr "104 有 %(count)s 家公司：%(names)s"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid "104 企業大師 API"
+msgstr "104 企業大師 API"
+
+#. module: linkdot_hr_104
+#: model:ir.model.constraint,message:linkdot_hr_104.constraint_hr_department_linkdot_hr104_id_unique
+msgid "A 104 department is imported once per company."
+msgstr "同一個 104 部門在每家公司只會匯入一次。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.constraint,message:linkdot_hr_104.constraint_hr_employee_linkdot_hr104_id_unique
+msgid "A 104 employee is imported once."
+msgstr "同一位 104 員工只會匯入一次。"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "A 104 sync is already running."
+msgstr "104 同步正在執行中。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_users__linkdot_hr104_archived
+msgid "Archived by 104 Sync"
+msgstr "由 104 同步封存"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__linkdot_hr104_company_name
+msgid "Company (104)"
+msgstr "公司（104）"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_config_settings__linkdot_hr104_email_domain
+msgid "Company Email Domain"
+msgstr "公司 Email 網域"
+
+#. module: linkdot_hr_104
+#: model:ir.model,name:linkdot_hr_104.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置設定"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/res_config_settings.py:0
+msgid "Connected to 104"
+msgstr "已連上 104"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_config_settings__linkdot_hr104_create_users
+msgid "Create Users"
+msgstr "建立使用者帳號"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__create_uid
+msgid "Created by"
+msgstr "建立者"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__create_date
+msgid "Created on"
+msgstr "建立時間"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__date
+msgid "Date"
+msgstr "日期"
+
+#. module: linkdot_hr_104
+#: model:ir.model,name:linkdot_hr_104.model_hr_department
+msgid "Department"
+msgstr "部門"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,help:linkdot_hr_104.field_hr_department__linkdot_hr104_id
+msgid "Department ID in 104 HRM; set by the 104 sync."
+msgstr "104 企業大師的部門 ID，由 104 同步填入。"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.view_linkdot_hr104_sync_log_form
+msgid "Departments"
+msgstr "部門"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__departments_created
+msgid "Departments Created"
+msgstr "新增部門"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__departments_updated
+msgid "Departments Updated"
+msgstr "更新部門"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_department__display_name
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync__display_name
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__display_name
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_users__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__linkdot_hr104_sync_log__state__done
+msgid "Done"
+msgstr "完成"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__linkdot_hr104_sync_log__state__warning
+msgid "Done with Warnings"
+msgstr "完成（有警告）"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__hr_employee__linkdot_hr104_work_status__1
+msgid "Employed"
+msgstr "在職"
+
+#. module: linkdot_hr_104
+#: model:ir.model,name:linkdot_hr_104.model_hr_employee
+msgid "Employee"
+msgstr "員工"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.view_linkdot_hr104_sync_log_form
+msgid "Employees"
+msgstr "員工"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__employees_archived
+msgid "Employees Archived"
+msgstr "封存員工"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__employees_created
+msgid "Employees Created"
+msgstr "新增員工"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__employees_updated
+msgid "Employees Updated"
+msgstr "更新員工"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__employees_fetched
+msgid "Employees in 104"
+msgstr "104 員工數"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid ""
+"Employees who are employed or on leave get an internal user (login = company"
+" email, sign in with Google); users of employees who left are archived."
+msgstr "在職與留職停薪的員工會有內部使用者帳號（帳號為公司 Email，以 Google 登入）；離職員工的帳號會封存。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__linkdot_hr104_english_name
+msgid "English Name"
+msgstr "英文姓名"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "Enter the 104 API key in Settings › Employees first."
+msgstr "請先到 設定 › 員工 輸入 104 API 金鑰。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__linkdot_hr104_sync_log__state__failed
+msgid "Failed"
+msgstr "失敗"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,help:linkdot_hr_104.field_res_config_settings__linkdot_hr104_create_users
+msgid ""
+"Give employees who are employed or on leave an internal user (login = "
+"company email, no password: they sign in with Google), and archive the users"
+" of employees who left."
+msgstr "替在職與留職停薪的員工建立內部使用者（帳號為公司 Email，不設密碼，以 Google 登入），並封存離職員工的使用者。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__linkdot_hr104_hire_date
+msgid "Hire Date (104)"
+msgstr "到職日（104）"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_department__id
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__id
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync__id
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__id
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_config_settings__id
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_res_users__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,help:linkdot_hr_104.field_res_config_settings__linkdot_hr104_email_domain
+msgid ""
+"If set, the domain of every company email from 104 is replaced by this one "
+"(e.g. 104 has name@old.org but mail is name@new.org). Leave empty to keep "
+"104's."
+msgstr ""
+"有填時，104 的公司 Email 網域一律換成這個（例如 104 登記 name@old.org，實際信箱是 name@new.org）。空白則沿用 "
+"104 的。"
+
+#. module: linkdot_hr_104
+#: model:ir.module.module,summary:base.module_linkdot_hr_104
+msgid ""
+"Import departments, employees and managers from 104 企業大師 (104 HRM Pro) "
+"through its API, and optionally create the matching user accounts"
+msgstr "透過 104 企業大師 API 匯入部門、員工與主管，並可同時建立對應的使用者帳號"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid ""
+"Import departments, employees and managers from 104. Employees who left are "
+"archived; nothing is deleted."
+msgstr "從 104 匯入部門、員工與主管。離職員工會封存，不會刪除任何資料。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,help:linkdot_hr_104.field_hr_employee__linkdot_hr104_id
+msgid "Internal employee ID in 104 HRM; set by the 104 sync."
+msgstr "104 企業大師的員工內部 ID，由 104 同步填入。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__write_date
+msgid "Last Updated on"
+msgstr "最後更新時間"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__hr_employee__linkdot_hr104_work_status__3
+msgid "Left"
+msgstr "離職"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__message
+msgid "Message"
+msgstr "訊息"
+
+#. module: linkdot_hr_104
+#. odoo-python
+#: code:addons/linkdot_hr_104/models/linkdot_hr104_sync.py:0
+msgid "Only administrators can run the 104 sync."
+msgstr "只有系統管理員可以執行 104 同步。"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__user_id
+msgid "Run By"
+msgstr "執行者"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__state
+msgid "State"
+msgstr "狀態"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid "Sync Logs"
+msgstr "同步紀錄"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid "Sync Now"
+msgstr "立即同步"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid "Test Connection"
+msgstr "測試連線"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__hr_employee__linkdot_hr104_work_status__0
+msgid "To Report"
+msgstr "錄取待報到"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields.selection,name:linkdot_hr_104.selection__hr_employee__linkdot_hr104_work_status__2
+msgid "Unpaid Leave"
+msgstr "留職停薪"
+
+#. module: linkdot_hr_104
+#: model:ir.model,name:linkdot_hr_104.model_res_users
+msgid "User"
+msgstr "使用者"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.view_linkdot_hr104_sync_log_form
+msgid "Users"
+msgstr "使用者"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__users_archived
+msgid "Users Archived"
+msgstr "封存帳號"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__users_created
+msgid "Users Created"
+msgstr "新增帳號"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__users_linked
+msgid "Users Linked"
+msgstr "連結既有帳號"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_linkdot_hr104_sync_log__users_reactivated
+msgid "Users Reactivated"
+msgstr "重新啟用帳號"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,field_description:linkdot_hr_104.field_hr_employee__linkdot_hr104_work_status
+msgid "Work Status (104)"
+msgstr "在職狀態（104）"
+
+#. module: linkdot_hr_104
+#: model:ir.model.fields,help:linkdot_hr_104.field_res_config_settings__linkdot_hr104_api_key
+msgid ""
+"ak_oat_<client id>.<client secret>, from 104 企業大師 › 組織 › API 串接管理. Calls "
+"must come from an IP in the key's whitelist."
+msgstr ""
+"格式 ak_oat_<client id>.<client secret>，在 104 企業大師 › 組織 › API 串接管理 申請。呼叫必須從金鑰 "
+"IP 白名單內的位址發出。"
+
+#. module: linkdot_hr_104
+#: model_terms:ir.ui.view,arch_db:linkdot_hr_104.res_config_settings_view_form
+msgid "e.g. example.org"
+msgstr "例如 example.org"

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.linkdot.hr.104</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="employees_setting_container" position="after">
+                <block title="104 HRM" name="linkdot_hr104_setting_container" groups="base.group_system">
+                    <setting id="linkdot_hr104_api_setting" string="104 企業大師 API"
+                             help="Import departments, employees and managers from 104. Employees who left are archived; nothing is deleted.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="linkdot_hr104_api_key" class="col-lg-4 o_light_label"/>
+                                <field name="linkdot_hr104_api_key" password="True"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="linkdot_hr104_email_domain" class="col-lg-4 o_light_label"/>
+                                <field name="linkdot_hr104_email_domain" placeholder="e.g. example.org"/>
+                            </div>
+                        </div>
+                        <div class="mt8">
+                            <button name="action_linkdot_hr104_test" type="object" string="Test Connection"
+                                    class="btn-link" icon="fa-plug" invisible="not linkdot_hr104_api_key"/>
+                            <button name="action_linkdot_hr104_sync" type="object" string="Sync Now"
+                                    class="btn-link" icon="fa-refresh" invisible="not linkdot_hr104_api_key"/>
+                            <button name="%(action_linkdot_hr104_sync_log)d" type="action" string="Sync Logs"
+                                    class="btn-link" icon="fa-list"/>
+                        </div>
+                    </setting>
+                    <setting id="linkdot_hr104_users_setting"
+                             help="Employees who are employed or on leave get an internal user (login = company email, sign in with Google); users of employees who left are archived.">
+                        <field name="linkdot_hr104_create_users"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

@@ -11,3 +11,4 @@ Linkdot 的 Odoo 18 通用模組（不綁特定客戶；客戶特有的值放各
 | `linkdot_website_slides_internal` | 網上教學新課程預設只給員工：課程學員可見、邀請制、自動加入所有內部使用者 |
 | `sms_flydove` | Odoo 簡訊改走飛信資訊 Flydove（SmartDove）而非 Odoo IAP；說明見 [docs/sms_flydove.md](docs/sms_flydove.md) |
 | `mass_mailing_sms_flydove` | 簡訊行銷「測試」鈕也走 Flydove（auto_install 橋接） |
+| `linkdot_hr_104` | 從 104 企業大師 API 匯入部門、員工、主管（不帶身分證、生日、住址等敏感個資）；離職封存；可選擇自動建立使用者帳號（公司 Email，以 Google 登入）。設定在 設定 › 員工 › 104 企業大師 |
