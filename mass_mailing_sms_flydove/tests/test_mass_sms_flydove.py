@@ -11,15 +11,14 @@ class TestMassSmsFlydove(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        set_param = cls.env['ir.config_parameter'].sudo().set_param
-        set_param('sms_flydove.provider', 'flydove')
-        set_param('sms_flydove.token', 'test-token')
+        set_str = cls.env['ir.config_parameter'].sudo().set_str
+        set_str('sms_flydove.provider', 'flydove')
+        set_str('sms_flydove.token', 'test-token')
         cls.partners = cls.env['res.partner'].create([
-            {'name': 'Donor A', 'mobile': '+886912345678'},
-            {'name': 'Donor B', 'mobile': '+886987654321'},
+            {'name': 'Donor A', 'phone': '+886912345678'},
+            {'name': 'Donor B', 'phone': '+886987654321'},
         ])
         cls.mailing = cls.env['mailing.mailing'].create({
-            'name': 'Year-end appeal',
             'subject': 'Year-end appeal',
             'mailing_type': 'sms',
             'body_plaintext': 'Thank you for your support',
@@ -58,5 +57,8 @@ class TestMassSmsFlydove(TransactionCase):
         mock_iap.assert_not_called()
         self.assertEqual(mock.call_args.kwargs['json']['destinations'], [{'to': '+886912345678'}])
         log = self.mailing.message_ids[0].body
-        self.assertIn('Test SMS successfully sent to +886912345678', log)
-        self.assertIn('not correctly encoded: 12', log)
+        self.assertIn('Test SMS successfully sent to +886 912 345 678', log)
+        # the test SMS must not stay in the queue, or the SMS cron would send it a second time
+        queued = self.env['sms.sms'].sudo().search([('state', '=', 'outgoing'), ('to_delete', '!=', True)])
+        self.assertFalse(queued)
+        self.assertIn('appear invalid: 12', log)

@@ -24,10 +24,10 @@ class TestSmsFlydove(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        set_param = cls.env['ir.config_parameter'].sudo().set_param
-        set_param('sms_flydove.provider', 'flydove')
-        set_param('sms_flydove.token', 'test-token')
-        cls.partner = cls.env['res.partner'].create({'name': 'Donor', 'mobile': '+886912345678'})
+        set_str = cls.env['ir.config_parameter'].sudo().set_str
+        set_str('sms_flydove.provider', 'flydove')
+        set_str('sms_flydove.token', 'test-token')
+        cls.partner = cls.env['res.partner'].create({'name': 'Donor', 'phone': '+886912345678'})
 
     def _post_sms(self, number='+886912345678'):
         """Post an SMS on a partner chatter; returns its mail.notification."""
@@ -91,7 +91,7 @@ class TestSmsFlydove(TransactionCase):
         self.assertFalse(self.env['sms.flydove.message'].search([]))
 
     def test_flydove_without_token_fails_instead_of_iap(self):
-        self.env['ir.config_parameter'].sudo().set_param('sms_flydove.token', False)
+        self.env['ir.config_parameter'].sudo().set_str('sms_flydove.token', False)
         with patch(REQUEST) as mock_flydove, \
                 patch('odoo.addons.sms.tools.sms_api.SmsApi._send_sms_batch') as mock_iap:
             notification = self._post_sms()
@@ -107,7 +107,7 @@ class TestSmsFlydove(TransactionCase):
         self.assertEqual(notification.failure_type, 'sms_number_format')
 
     def test_disabled_falls_back_to_iap(self):
-        self.env['ir.config_parameter'].sudo().set_param('sms_flydove.provider', 'iap')
+        self.env['ir.config_parameter'].sudo().set_str('sms_flydove.provider', 'iap')
         with patch(REQUEST) as mock_flydove, \
                 patch('odoo.addons.sms.tools.sms_api.SmsApi._send_sms_batch', return_value=[]) as mock_iap:
             self._post_sms()

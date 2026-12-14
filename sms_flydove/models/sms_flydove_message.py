@@ -4,6 +4,7 @@ from datetime import timedelta
 from odoo import api, fields, models
 
 from ..tools.flydove_api import CODE_DELIVERED, CODES_FAILED, FlydoveApiError, digits_only
+from ..tools.sms_api import SmsApiFlydove, flydove_enabled
 
 _logger = logging.getLogger(__name__)
 
@@ -33,7 +34,7 @@ class SmsFlydoveMessage(models.Model):
 
     @api.model
     def _cron_poll_delivery(self):
-        api_client = self.env['sms.sms']._flydove_api()
+        api_client = SmsApiFlydove(self.env).client if flydove_enabled(self.env) else None
         pending = self.search([('state', '=', 'pending')])
         if not pending:
             return
