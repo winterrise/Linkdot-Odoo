@@ -160,11 +160,11 @@ class LinkdotHr104Sync(models.AbstractModel):
         result = {}
         for dep_id, info in wanted.items():
             vals = {'name': info['name'], 'active': info['enabled'] or dep_id in used}
-            department = existing.get(dep_id)
+            department = existing.get(str(dep_id))
             if department:
                 stats['departments_updated'] += _write_changes(department, vals)
             else:
-                department = Department.create({**vals, 'linkdot_hr104_id': dep_id, 'company_id': company.id})
+                department = Department.create({**vals, 'linkdot_hr104_id': str(dep_id), 'company_id': company.id})
                 stats['departments_created'] += 1
             result[dep_id] = department
         for dep_id, info in wanted.items():
@@ -196,7 +196,7 @@ class LinkdotHr104Sync(models.AbstractModel):
         status = row.get('workStatus')
         vals = {
             'name': _clean((profile.get('basic') or {}).get('name')) or _clean(row.get('name')),
-            'linkdot_hr104_id': row['id'],
+            'linkdot_hr104_id': str(row['id']),
             'linkdot_hr104_emp_no': _clean(row.get('empNo')),
             'linkdot_hr104_hire_date': _parse_date(row.get('hireDate')),
             'linkdot_hr104_work_status': str(status) if status in (0, 1, 2, 3) else False,
@@ -239,7 +239,7 @@ class LinkdotHr104Sync(models.AbstractModel):
             if not profile:
                 warnings.append(self.env._("%s: 104 returned no profile; only the list data was updated.", label))
             vals = self._employee_values(row, profile, departments)
-            employee = by_id.get(row['id']) or by_number.pop(vals['linkdot_hr104_emp_no'], None)
+            employee = by_id.get(str(row['id'])) or by_number.pop(vals['linkdot_hr104_emp_no'], None)
             if not employee and vals.get('work_email'):
                 matches = by_email.pop(vals['work_email'], Employee)
                 # several unlinked employees with that email: leave them alone, create a new one

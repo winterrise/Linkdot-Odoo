@@ -11,7 +11,8 @@ WORK_STATUS = [
 class HrEmployee(models.Model):
     _inherit = 'hr.employee'
 
-    linkdot_hr104_id = fields.Integer(
+    # 104 ids are 64-bit; Odoo Integer is 32-bit, so they are kept as text
+    linkdot_hr104_id = fields.Char(
         string="104 Employee ID", copy=False, index='btree_not_null', readonly=True,
         groups='hr.group_hr_user',
         help="Internal employee ID in 104 HRM; set by the 104 sync.")

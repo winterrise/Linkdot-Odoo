@@ -5,10 +5,12 @@ from odoo.tests import TransactionCase, tagged
 
 from ..tools.hr104_api import Hr104ApiError
 
+TEAM_B = 5000000003  # 104 ids are 64-bit
+
 CHART = {
     'id': 1, 'name': 'Root Org', 'parentId': 0, 'enable': 1, 'empId': 10, 'children': [
         {'id': 2, 'name': 'Dept A ', 'parentId': 1, 'enable': 1, 'empId': 11, 'children': [
-            {'id': 3, 'name': 'Team B', 'parentId': 2, 'enable': 1, 'empId': 0, 'children': []},
+            {'id': TEAM_B, 'name': 'Team B', 'parentId': 2, 'enable': 1, 'empId': 0, 'children': []},
         ]},
     ],
 }
@@ -17,10 +19,10 @@ CHART = {
 PEOPLE = {
     10: ('E010', 'Boss', 1, 1, 'Director'),
     11: ('E011', 'Alice', 1, 2, 'Manager'),
-    12: ('E012', 'Bob', 1, 3, 'Officer'),
+    7000000012: ('E012', 'Bob', 1, TEAM_B, 'Officer'),
     13: ('E013', 'Carol', 3, 2, 'Officer'),
     14: ('E014', 'Dan', 0, 2, 'Officer'),
-    15: ('E015', 'Eve', 2, 3, 'Assistant'),
+    15: ('E015', 'Eve', 2, TEAM_B, 'Assistant'),
 }
 
 
@@ -33,8 +35,8 @@ def make_data():
             'empId': emp_id,
             'basic': {'empNo': no, 'name': name, 'englishName': name.upper(), 'identityNo': 'A123456789',
                       'birthday': '1990/01/01'},
-            'contact': {'email': '%s@old.example ' % name.lower(), 'tel': '02-1234', 'ext': '5%s' % emp_id,
-                        'mobile': '0912-000-%03d' % emp_id, 'privateMail': 'private@example.com',
+            'contact': {'email': '%s@old.example ' % name.lower(), 'tel': '02-1234', 'ext': '5%s' % no[-2:],
+                        'mobile': '0912-000-%s' % no[-3:], 'privateMail': 'private@example.com',
                         'residenceAddr': 'secret street'},
             'work': {'depId': dep, 'depName': 'x', 'jobName': job, 'comName': 'Org Ltd',
                      'hireDate': '2020/01/02', 'workStatus': status},
@@ -79,10 +81,10 @@ class TestHr104Sync(TransactionCase):
         cls.Employee = cls.env['hr.employee'].with_context(active_test=False)
 
     def emp(self, emp_id):
-        return self.Employee.search([('linkdot_hr104_id', '=', emp_id)])
+        return self.Employee.search([('linkdot_hr104_id', '=', str(emp_id))])
 
     def dept(self, dep_id):
-        return self.env['hr.department'].with_context(active_test=False).search([('linkdot_hr104_id', '=', dep_id)])
+        return self.env['hr.department'].with_context(active_test=False).search([('linkdot_hr104_id', '=', str(dep_id))])
 
     def test_first_sync(self):
         log = self.Sync.run(FakeClient())
@@ -93,15 +95,15 @@ class TestHr104Sync(TransactionCase):
 
         # departments, hierarchy and managers
         self.assertEqual(self.dept(2).name, 'Dept A')
-        self.assertEqual(self.dept(3).parent_id, self.dept(2))
+        self.assertEqual(self.dept(TEAM_B).parent_id, self.dept(2))
         self.assertEqual(self.dept(2).parent_id, self.dept(1))
         self.assertEqual(self.dept(2).manager_id, self.emp(11))
-        self.assertFalse(self.dept(3).manager_id)
+        self.assertFalse(self.dept(TEAM_B).manager_id)
 
-        bob = self.emp(12)
+        bob = self.emp(7000000012)
         self.assertEqual(bob.name, 'Bob')
         self.assertEqual(bob.linkdot_hr104_emp_no, 'E012')
-        self.assertEqual(bob.department_id, self.dept(3))
+        self.assertEqual(bob.department_id, self.dept(TEAM_B))
         self.assertEqual(bob.job_title, 'Officer')
         self.assertEqual(bob.work_email, 'bob@new.example')
         self.assertEqual(bob.work_phone, '02-1234 #512')
@@ -140,11 +142,11 @@ class TestHr104Sync(TransactionCase):
 
     def test_leaving_and_rehire(self):
         self.Sync.run(FakeClient())
-        bob = self.emp(12)
+        bob = self.emp(7000000012)
         user = bob.user_id
         rows, profiles = make_data()
         for row in rows:
-            if row['id'] == 12:
+            if row['id'] == 7000000012:
                 row['workStatus'] = 3
         log = self.Sync.run(FakeClient(rows=rows, profiles=profiles))
         self.assertEqual(log.employees_archived, 1)
@@ -159,7 +161,7 @@ class TestHr104Sync(TransactionCase):
 
     def test_user_archived_by_hand_stays_archived(self):
         self.Sync.run(FakeClient())
-        user = self.emp(12).user_id
+        user = self.emp(7000000012).user_id
         user.active = False
         self.Sync.run(FakeClient())
         self.assertFalse(user.active)
@@ -172,7 +174,7 @@ class TestHr104Sync(TransactionCase):
         self.assertEqual(log.employees_created, 4)
         self.assertEqual(self.emp(11), by_number)
         self.assertEqual(by_number.name, 'Alice')
-        self.assertEqual(self.emp(12), by_email)
+        self.assertEqual(self.emp(7000000012), by_email)
         self.assertEqual(self.emp(10).user_id, user)
         self.assertEqual(log.users_linked, 1)
 
@@ -180,15 +182,15 @@ class TestHr104Sync(TransactionCase):
         self.env['ir.config_parameter'].sudo().set_bool('linkdot_hr_104.create_users', False)
         log = self.Sync.run(FakeClient())
         self.assertEqual(log.users_created, 0)
-        self.assertFalse(self.emp(12).user_id)
+        self.assertFalse(self.emp(7000000012).user_id)
 
     def test_missing_profile_warns(self):
         rows, profiles = make_data()
-        del profiles[12]
+        del profiles[7000000012]
         log = self.Sync.run(FakeClient(rows=rows, profiles=profiles))
         self.assertEqual(log.state, 'warning')
         self.assertIn('E012', log.message)
-        self.assertEqual(self.emp(12).name, 'Bob')
+        self.assertEqual(self.emp(7000000012).name, 'Bob')
 
     def test_api_failure_changes_nothing(self):
         count = self.Employee.search_count([])
@@ -202,11 +204,11 @@ class TestHr104Sync(TransactionCase):
         chart = copy.deepcopy(CHART)
         chart['children'][0]['children'] = []
         rows, profiles = make_data()
-        for emp_id in (12, 15):
+        for emp_id in (7000000012, 15):
             profiles[emp_id]['work']['depId'] = 2
         self.Sync.run(FakeClient(chart=chart, rows=rows, profiles=profiles))
-        self.assertFalse(self.dept(3).active)
-        self.assertEqual(self.emp(12).department_id, self.dept(2))
+        self.assertFalse(self.dept(TEAM_B).active)
+        self.assertEqual(self.emp(7000000012).department_id, self.dept(2))
 
     def test_needs_key_and_admin(self):
         self.env['ir.config_parameter'].sudo().set_str('linkdot_hr_104.api_key', '')
