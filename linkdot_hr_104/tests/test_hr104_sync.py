@@ -219,3 +219,22 @@ class TestHr104Sync(TransactionCase):
             'group_ids': [(6, 0, [self.env.ref('hr.group_hr_manager').id])]})
         with self.assertRaises(Exception):
             self.Sync.with_user(hr_user).run(FakeClient())
+
+    def test_no_duplicate_contacts(self):
+        """ 2026-12-14：每個建了帳號的員工都多一個聯絡人（員工的工作聯絡人＋帳號的聯絡人）。 """
+        Partner = self.env['res.partner'].with_context(active_test=False)
+        self.Sync.run(FakeClient())
+        for emp_id in (10, 11, 7000000012, 15):
+            employee = self.emp(emp_id)
+            self.assertEqual(employee.user_id.partner_id, employee.work_contact_id)
+            self.assertEqual(Partner.search_count([('name', '=', employee.name)]), 1, employee.name)
+        self.assertEqual(self.emp(7000000012).work_email, 'bob@new.example')
+
+    def test_linking_existing_user_drops_new_contact(self):
+        user = self.env['res.users'].create({'name': 'Boss (old account)', 'login': 'boss@new.example'})
+        kept = self.env['res.partner'].create({'name': 'Boss'})  # someone else's contact with the same name
+        self.Sync.run(FakeClient())
+        self.assertEqual(self.emp(10).user_id, user)
+        self.assertEqual(self.emp(10).work_contact_id, user.partner_id)
+        self.assertEqual(self.env['res.partner'].with_context(active_test=False).search([('name', '=', 'Boss')]), kept,
+                         "the employee's own new contact is deleted, other contacts are left alone")

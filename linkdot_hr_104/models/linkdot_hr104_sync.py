@@ -108,10 +108,11 @@ class LinkdotHr104Sync(models.AbstractModel):
         self = self.sudo().with_context(active_test=False)
         stats, warnings = defaultdict(int), []
         departments = self._sync_departments(nodes, rows, profiles, stats)
-        employees, statuses, contacts = self._sync_employees(rows, profiles, departments, stats, warnings)
+        employees, statuses, contacts, new_contacts = self._sync_employees(
+            rows, profiles, departments, stats, warnings)
         self._sync_managers(nodes, departments, employees, statuses, profiles)
         if self.env['ir.config_parameter'].get_bool(PARAM_CREATE_USERS):
-            self._sync_users(employees, statuses, stats, warnings)
+            self._sync_users(employees, statuses, new_contacts, stats, warnings)
             # Linking a user makes its partner the employee's work contact, which carries
             # the work email and phone: write them again on that contact.
             for emp_id, employee in employees.items():
@@ -222,7 +223,8 @@ class LinkdotHr104Sync(models.AbstractModel):
         return vals
 
     def _sync_employees(self, rows, profiles, departments, stats, warnings):
-        """Return ``{104 id: employee}``, ``{104 id: work status}`` and ``{104 id: work email/phone}``."""
+        """Return ``{104 id: employee}``, ``{104 id: work status}``, ``{104 id: work email/phone}`` and the
+        work contacts Odoo created for new employees."""
         Employee = self.env['hr.employee']
         by_id = {e.linkdot_hr104_id: e for e in Employee.search([('linkdot_hr104_id', '!=', False)])}
         unlinked = Employee.search([('linkdot_hr104_id', '=', False)])
@@ -233,6 +235,7 @@ class LinkdotHr104Sync(models.AbstractModel):
                 by_email[employee.work_email.lower()] |= employee
 
         employees, statuses, contacts = {}, {}, {}
+        new_contacts = self.env['res.partner']
         for row in rows:
             profile = profiles.get(row['id']) or {}
             label = '%s %s' % (_clean(row.get('empNo')), _clean(row.get('name')))
@@ -251,11 +254,12 @@ class LinkdotHr104Sync(models.AbstractModel):
                     stats['employees_archived'] += was_active and not employee.active
             else:
                 employee = Employee.with_context(mail_create_nolog=True, mail_create_nosubscribe=True).create(vals)
+                new_contacts |= employee.work_contact_id
                 stats['employees_created'] += 1
             employees[row['id']] = employee
             statuses[row['id']] = row.get('workStatus')
             contacts[row['id']] = {k: vals[k] for k in ('work_email', 'work_phone') if k in vals}
-        return employees, statuses, contacts
+        return employees, statuses, contacts, new_contacts
 
     # ------------------------------------------------------------------ managers
 
@@ -285,7 +289,10 @@ class LinkdotHr104Sync(models.AbstractModel):
 
     # ------------------------------------------------------------------ users
 
-    def _sync_users(self, employees, statuses, stats, warnings):
+    def _sync_users(self, employees, statuses, new_contacts, stats, warnings):
+        """ new_contacts: work contacts Odoo made for the employees created in this run. A new user reuses
+        its employee's contact; when an existing user is linked instead, that contact is left unused and deleted
+        (otherwise each such employee leaves a duplicate contact behind). """
         Users = self.env['res.users'].with_context(no_reset_password=True, mail_create_nosubscribe=True)
         protected = {SUPERUSER_ID, self.env.uid, self.env.ref('base.user_admin').id}
         for emp_id, employee in employees.items():
@@ -325,15 +332,29 @@ class LinkdotHr104Sync(models.AbstractModel):
                         continue
                     existing.write({'active': True, 'linkdot_hr104_archived': False})
                     stats['users_reactivated'] += 1
+                own_contact = employee.work_contact_id
                 employee.user_id = existing
                 stats['users_linked'] += 1
+                if own_contact & new_contacts and own_contact != employee.work_contact_id:
+                    self._drop_unused_contact(own_contact)
             else:
                 company = employee.company_id
-                employee.user_id = Users.create({
+                contact = employee.work_contact_id
+                vals = {
                     'name': employee.name,
                     'login': email,
                     'email': email,
                     'company_id': company.id,
                     'company_ids': [(6, 0, company.ids)],
-                })
+                }
+                if contact and not contact.user_ids:
+                    vals['partner_id'] = contact.id
+                employee.user_id = Users.create(vals)
                 stats['users_created'] += 1
+
+    def _drop_unused_contact(self, partner):
+        """ Delete a work contact this sync just created when nothing uses it any more. """
+        if (partner.user_ids or partner.child_ids
+                or self.env['hr.employee'].search_count([('work_contact_id', '=', partner.id)])):
+            return
+        partner.unlink()
