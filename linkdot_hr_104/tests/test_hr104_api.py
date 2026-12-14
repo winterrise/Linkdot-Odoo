@@ -21,6 +21,7 @@ class FakeSession:
     def __init__(self, responses):
         self.responses = list(responses)
         self.calls = []
+        self.headers = {}
 
     def request(self, method, url, **kwargs):
         self.calls.append((method, url, kwargs))
@@ -41,6 +42,11 @@ class TestHr104Api(BaseCase):
     def client(self, responses):
         session = FakeSession(responses)
         return Hr104Client('ak_oat_cid.' + SECRET, session=session, sleep=lambda s: None), session
+
+    def test_own_user_agent(self):
+        # 104's firewall blocks the default python-requests agent
+        client, session = self.client([])
+        self.assertFalse(session.headers['User-Agent'].startswith('python-requests'))
 
     def test_parse_key(self):
         self.assertEqual(parse_api_key(' ak_oat_abc.def.ghi '), ('abc', 'def.ghi'))

@@ -20,6 +20,8 @@ CALL_INTERVAL = 0.4         # 104 allows 3 calls per second per route
 MAX_ATTEMPTS = 4            # for network errors, 429 and 503
 MAX_WAIT = 30
 PAGE_LIMIT = 500            # largest page 104 serves
+# 104's web firewall answers 403 with an HTML page to the default "python-requests/x" agent
+USER_AGENT = 'linkdot-hr-104/1.0 (Odoo)'
 
 WORK_STATUS_ANY = -1
 
@@ -45,6 +47,7 @@ class Hr104Client:
         self.client_id, self._client_secret = parse_api_key(api_key)
         self.base_url = base_url.rstrip('/')
         self.session = session or requests.Session()
+        self.session.headers['User-Agent'] = USER_AGENT
         self._sleep = sleep
         self._token = None
         self._token_expires = 0.0
@@ -87,7 +90,9 @@ class Hr104Client:
         text = "104 answered HTTP %s on %s" % (response.status_code, path)
         if reason or detail:
             text += ": %s %s" % (reason, detail)
-        if response.status_code in (401, 403):
+        if response.status_code == 403 and not body and 'html' in response.headers.get('Content-Type', ''):
+            text += " — blocked by 104's web firewall (HTML page instead of an API answer)."
+        elif response.status_code in (401, 403):
             text += (" — check that the API key is valid and that this server's public IP "
                      "is in the key's IP whitelist at 104.")
         if request_id:
