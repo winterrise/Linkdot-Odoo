@@ -1,0 +1,57 @@
+// Resource load panel of the Project Gantt chart
+.o_lgantt {
+    --lgantt-load-low: #d4edda;
+    --lgantt-load-high: #ffe08a;
+    --lgantt-load-over: #f5a3a3;
+}
+
+.o_lgantt_resource {
+    max-height: 35%;
+    border-top: 2px solid var(--lgantt-grid);
+    background: var(--lgantt-header-bg);
+}
+
+.o_lgantt_resource_title {
+    height: 28px;
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--lgantt-row-border);
+}
+
+.o_lgantt_resource_row {
+    height: 26px;
+    line-height: 26px;
+    border-bottom: 1px solid var(--lgantt-row-border);
+    font-size: 0.75rem;
+}
+
+.o_lgantt_resource_name {
+    border-right: 1px solid var(--lgantt-grid);
+}
+
+.o_lgantt_resource_cells {
+    background: var(--#{$variable-prefix}body-bg);
+}
+
+.o_lgantt_resource_cell {
+    border-right: 1px solid var(--lgantt-row-border);
+    font-variant-numeric: tabular-nums;
+}
+
+.o_lgantt_resource_low {
+    background: var(--lgantt-load-low);
+}
+.o_lgantt_resource_high {
+    background: var(--lgantt-load-high);
+}
+.o_lgantt_resource_over {
+    background: var(--lgantt-load-over);
+    font-weight: 600;
+}
+
+.o_lgantt_resource_legend {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid var(--lgantt-grid);
+}

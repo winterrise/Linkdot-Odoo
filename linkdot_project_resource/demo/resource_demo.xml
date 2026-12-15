@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- assignees of the demo project, with an overload of the administrator mid-March 2027 -->
+    <record id="linkdot_project_gantt.demo_task_1_1" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_1_2" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_1" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_2" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin'), ref('base.user_demo')])]"/>
+        <field name="allocated_hours">48</field>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_3_1" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_3_2" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_3_2" model="project.task">
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="allocated_hours">30</field>
+    </record>
+</odoo>
