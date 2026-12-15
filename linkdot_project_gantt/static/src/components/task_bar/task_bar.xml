@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- called from linkdot_project_gantt.Timeline with: row, geometry, top -->
+    <t t-name="linkdot_project_gantt.TaskBar">
+        <div class="o_lgantt_bar position-absolute" t-att-class="this.barClass(row, geometry)"
+             t-att-data-task-id="row.id"
+             t-att-style="'left:' + geometry.x + 'px; width:' + geometry.width + 'px; top:' + (top + 6) + 'px'"
+             t-att-aria-label="row.name + ' ' + this.statusLabel(row)"
+             t-on-pointerdown="(ev) => this.onBarPointerDown(ev, row, 'move')"
+             t-on-pointerenter="(ev) => this.onBarHover(ev, row)"
+             t-on-pointermove="(ev) => this.onBarHover(ev, row)"
+             t-on-pointerleave="() => this.onBarLeave()"
+             t-on-click="(ev) => this.onBarClick(ev, row)"
+             t-on-dblclick="(ev) => this.onBarDblClick(ev, row)">
+            <div class="o_lgantt_bar_progress" t-att-style="'width:' + geometry.progress + '%'"/>
+            <span class="o_lgantt_bar_text">
+                <i t-if="row.is_done and !row.is_summary" class="oi me-1" data-icon="check" aria-hidden="true"/>
+                <i t-elif="row.overdue and !row.is_summary" class="oi me-1" data-icon="warning" aria-hidden="true"/>
+                <t t-out="this.pct(geometry.progress)"/>
+            </span>
+            <t t-if="row.editable and !row.is_summary">
+                <span class="o_lgantt_handle o_lgantt_handle_start" title="Drag to change the start"
+                      t-on-pointerdown="(ev) => this.onBarPointerDown(ev, row, 'start')"/>
+                <span class="o_lgantt_handle o_lgantt_handle_finish" title="Drag to change the finish"
+                      t-on-pointerdown="(ev) => this.onBarPointerDown(ev, row, 'finish')"/>
+                <span class="o_lgantt_handle_progress" t-att-style="'left:' + geometry.progress + '%'" title="Drag to change the completion"
+                      t-on-pointerdown="(ev) => this.onBarPointerDown(ev, row, 'progress')"/>
+            </t>
+        </div>
+        <div t-if="this.props.showLabels" class="o_lgantt_bar_label position-absolute text-truncate"
+             t-att-style="'left:' + (geometry.x + geometry.width + 6) + 'px; top:' + top + 'px; height:' + this.props.rowHeight + 'px'">
+            <t t-out="row.name"/>
+            <span t-if="row.user_ids.length" class="text-muted"> · <t t-out="this.userNames(row)"/></span>
+        </div>
+    </t>
+
+    <!-- called with: row, top -->
+    <t t-name="linkdot_project_gantt.MilestoneMarker">
+        <div t-if="row.deadline !== null" class="o_lgantt_milestone position-absolute"
+             t-att-class="{ o_lgantt_milestone_reached: row.is_reached, o_lgantt_milestone_late: row.overdue }"
+             t-att-style="'left:' + (this.props.scale.dayToX(row.deadline) + this.props.scale.pxPerDay / 2) + 'px; top:' + (top + this.props.rowHeight / 2) + 'px'"
+             t-att-title="row.name + ' — ' + this.formatDay(row.deadline)"
+             t-on-pointerenter="(ev) => this.onMilestoneHover(ev, row)"
+             t-on-pointerleave="() => this.onBarLeave()"/>
+        <div t-if="row.deadline !== null and this.props.showLabels" class="o_lgantt_bar_label position-absolute text-truncate"
+             t-att-style="'left:' + (this.props.scale.dayToX(row.deadline) + this.props.scale.pxPerDay / 2 + 12) + 'px; top:' + top + 'px; height:' + this.props.rowHeight + 'px'"
+             t-out="row.name"/>
+    </t>
+</templates>

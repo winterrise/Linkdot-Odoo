@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_gantt.TaskGrid">
+        <div class="o_lgantt_grid d-flex flex-column h-100" t-att-style="'min-width:' + this.totalWidth + 'px'">
+            <!-- header -->
+            <div class="o_lgantt_grid_header d-flex flex-shrink-0" t-att-style="'height:' + this.props.headerHeight + 'px'">
+                <t t-foreach="this.props.columns" t-as="column" t-key="column.name">
+                    <div t-attf-class="o_lgantt_grid_hcell o_lgantt_col_{{ column.name }} position-relative d-flex align-items-end px-2 pb-1 text-truncate"
+                         t-att-style="'width:' + column.width + 'px'" t-att-title="column.label">
+                        <span class="text-truncate" t-out="column.label"/>
+                        <span class="o_lgantt_col_resizer" t-on-pointerdown="(ev) => this.onResizeStart(ev, column)"/>
+                    </div>
+                </t>
+            </div>
+            <!-- body (virtual rows, vertical position driven by the timeline scroll) -->
+            <div class="o_lgantt_grid_body flex-grow-1 position-relative overflow-hidden" tabindex="0"
+                 t-ref="this.bodyRef" t-on-wheel="this.onWheel" t-on-keydown="this.onKeydown"
+                 t-att-class="{ o_lgantt_row_dragging: this.rowDrag.active }">
+                <div class="o_lgantt_grid_canvas position-absolute start-0 top-0 w-100"
+                     t-att-style="'height:' + this.props.totalHeight + 'px; transform: translateY(' + (-this.props.scrollTop) + 'px)'">
+                    <t t-foreach="this.props.rows" t-as="item" t-key="item.row.key">
+                        <t t-set="row" t-value="item.row"/>
+                        <!-- project group -->
+                        <div t-if="row.type === 'group'" class="o_lgantt_grid_row o_lgantt_row_group d-flex align-items-center position-absolute w-100 px-2"
+                             t-att-style="'top:' + (item.index * this.props.rowHeight) + 'px; height:' + this.props.rowHeight + 'px'">
+                            <button class="btn btn-link btn-sm p-0 me-1 o_lgantt_toggle" t-on-click="(ev) => this.onToggle(ev, row)"
+                                    t-att-title="this.props.model.isCollapsed(row) ? 'Expand' : 'Collapse'">
+                                <i class="oi oi-fw" t-att-data-icon="this.props.model.isCollapsed(row) ? 'arrow_right' : 'arrow_drop_down'"/>
+                            </button>
+                            <i class="oi me-2 text-muted" data-icon="folder_open" aria-hidden="true"/>
+                            <span class="fw-bold text-truncate" t-out="row.name"/>
+                            <span class="badge text-bg-light ms-2" t-out="row.taskCount"/>
+                            <span t-if="!row.project.allow_gantt" class="badge text-bg-secondary ms-2" title="The Gantt chart is not enabled on this project: read only">
+                                <i class="oi me-1" data-icon="lock" aria-hidden="true"/>Read only
+                            </span>
+                        </div>
+                        <!-- milestone -->
+                        <div t-elif="row.type === 'milestone'" class="o_lgantt_grid_row o_lgantt_row_milestone d-flex position-absolute"
+                             t-att-style="'top:' + (item.index * this.props.rowHeight) + 'px; height:' + this.props.rowHeight + 'px'">
+                            <t t-foreach="this.props.columns" t-as="column" t-key="column.name">
+                                <div t-attf-class="o_lgantt_cell o_lgantt_col_{{ column.name }} d-flex align-items-center px-2 text-truncate"
+                                     t-att-style="'width:' + column.width + 'px'">
+                                    <t t-if="column.name === 'wbs'">
+                                        <i t-attf-class="oi {{ row.is_reached ? 'text-success' : (row.overdue ? 'text-danger' : 'text-body') }}" data-icon="diamond" title="Milestone"/>
+                                    </t>
+                                    <t t-elif="column.name === 'name'">
+                                        <span t-att-style="'padding-left:' + (row.depth * 16 + 18) + 'px'" class="text-truncate fst-italic" t-out="row.name"/>
+                                        <span t-if="row.overdue" class="ms-1 text-danger small">(late)</span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="text-truncate" t-out="this.milestoneCellText(row, column)"/>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                        <!-- task -->
+                        <div t-else="" class="o_lgantt_grid_row d-flex position-absolute" t-att-class="this.rowClass(row)"
+                             t-att-data-task-id="row.id"
+                             t-att-style="'top:' + (item.index * this.props.rowHeight) + 'px; height:' + this.props.rowHeight + 'px'">
+                            <t t-foreach="this.props.columns" t-as="column" t-key="column.name">
+                                <div t-attf-class="o_lgantt_cell o_lgantt_col_{{ column.name }} d-flex align-items-center position-relative {{ column.align === 'end' ? 'justify-content-end' : '' }}"
+                                     t-att-class="{ o_lgantt_cell_editable: this.isEditable(row, column), o_lgantt_cell_editing: this.isEditing(row, column) }"
+                                     t-att-style="'width:' + column.width + 'px'"
+                                     t-on-click="(ev) => this.onCellClick(ev, row, column)"
+                                     t-on-dblclick="(ev) => this.onCellDblClick(ev, row, column)">
+                                    <t t-if="this.isEditing(row, column)">
+                                        <t t-if="column.editor === 'users'">
+                                            <div class="o_lgantt_users_editor dropdown-menu show p-2" t-on-keydown="(ev) => this.onUsersKeydown(ev, row)" t-on-click.stop="() => {}">
+                                                <input class="form-control form-control-sm mb-2" type="text" t-ref="this.inputRef"
+                                                       placeholder="Search users..." t-att-value="this.edit.userSearch" t-on-input="this.onUserSearch"/>
+                                                <div class="o_lgantt_users_list">
+                                                    <t t-foreach="this.edit.userOptions" t-as="user" t-key="user[0]">
+                                                        <label class="dropdown-item d-flex align-items-center gap-2 py-1">
+                                                            <input type="checkbox" class="form-check-input mt-0" t-att-checked="this.isUserSelected(user)"
+                                                                   t-on-change="() => this.toggleUser(user)"/>
+                                                            <span class="text-truncate" t-out="user[1]"/>
+                                                        </label>
+                                                    </t>
+                                                </div>
+                                                <div class="d-flex justify-content-end gap-2 mt-2">
+                                                    <button class="btn btn-sm btn-secondary" t-on-click="() => this.cancelEdit()">Cancel</button>
+                                                    <button class="btn btn-sm btn-primary" t-on-click="() => this.commit(row)">Save</button>
+                                                </div>
+                                            </div>
+                                            <span class="text-truncate px-2" t-out="this.cellText(row, column)"/>
+                                        </t>
+                                        <input t-else="" class="o_lgantt_editor form-control form-control-sm"
+                                               t-att-type="column.editor === 'date' ? 'date' : (column.editor === 'text' ? 'text' : 'number')"
+                                               t-att-min="column.editor === 'percent' ? 0 : (column.editor === 'integer' ? 1 : undefined)"
+                                               t-att-max="column.editor === 'percent' ? 100 : undefined"
+                                               t-att-step="column.editor === 'date' or column.editor === 'text' ? undefined : 1"
+                                               t-att-value="this.edit.value" t-ref="this.inputRef"
+                                               t-on-input="this.onInput"
+                                               t-on-keydown="(ev) => this.onEditorKeydown(ev, row)"
+                                               t-on-blur="() => this.onEditorBlur(row)"/>
+                                    </t>
+                                    <t t-elif="column.name === 'wbs'">
+                                        <span t-if="row.editable" class="o_lgantt_grip me-1" title="Drag to reorder"
+                                              t-on-pointerdown="(ev) => this.onGripPointerDown(ev, row)">
+                                            <i class="oi" data-icon="drag_indicator" aria-hidden="true"/>
+                                        </span>
+                                        <span class="text-truncate text-muted" t-out="row.wbs"/>
+                                    </t>
+                                    <t t-elif="column.name === 'name'">
+                                        <div class="d-flex align-items-center w-100 overflow-hidden" t-att-style="'padding-left:' + (row.depth * 16) + 'px'">
+                                            <button t-if="row.hasChildren" class="btn btn-link btn-sm p-0 o_lgantt_toggle flex-shrink-0"
+                                                    t-on-click="(ev) => this.onToggle(ev, row)" t-on-dblclick.stop="() => {}">
+                                                <i class="oi oi-fw" t-att-data-icon="this.props.model.isCollapsed(row) ? 'arrow_right' : 'arrow_drop_down'"/>
+                                            </button>
+                                            <span t-else="" class="o_lgantt_toggle_spacer flex-shrink-0"/>
+                                            <span class="text-truncate o_lgantt_task_name" t-att-title="row.name" t-out="row.name"/>
+                                            <i t-if="row.overdue" class="oi text-danger ms-1 flex-shrink-0" data-icon="warning" title="Behind schedule"/>
+                                            <i t-if="row.is_done and !row.is_summary" class="oi text-success ms-1 flex-shrink-0" data-icon="check" title="Done"/>
+                                            <i t-if="row.unscheduled_children" class="oi text-warning ms-1 flex-shrink-0" data-icon="help"
+                                               t-att-title="row.unscheduled_children + ' sub-task(s) not scheduled'"/>
+                                            <i t-if="!row.editable" class="oi text-muted ms-1 flex-shrink-0 small" data-icon="lock" title="Read only"/>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <span t-attf-class="text-truncate px-2 {{ row.is_summary and (column.name === 'duration' or column.name === 'start' or column.name === 'finish' or column.name === 'progress') ? 'fw-bold' : '' }} {{ column.name === 'deadline' and row.deadline_passed ? 'text-danger' : '' }}"
+                                              t-out="this.cellText(row, column)"/>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

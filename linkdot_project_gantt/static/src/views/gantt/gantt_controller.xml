@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_gantt.GanttView">
+        <div t-attf-class="o_linkdot_gantt_view h-100 {{ this.props.className }}" t-ref="this.rootRef">
+            <Layout className="'d-flex o_linkdot_gantt_layout'" display="this.props.display">
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu/>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+                <t t-set-slot="default">
+                    <t t-component="this.props.Renderer"
+                       model="this.model"
+                       uiState="this.uiState"
+                       archInfo="this.props.archInfo"
+                       noContentHelp="this.props.info.noContentHelp"
+                       openRecord.bind="this.openRecord"/>
+                </t>
+            </Layout>
+        </div>
+    </t>
+</templates>

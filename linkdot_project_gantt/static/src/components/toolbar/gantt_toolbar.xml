@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_gantt.GanttToolbar">
+        <div class="o_lgantt_toolbar d-flex flex-wrap align-items-center gap-1 px-2 py-1 border-bottom" role="toolbar">
+            <div class="btn-group btn-group-sm" role="group">
+                <button class="btn btn-primary o_lgantt_btn_add" t-att-disabled="!this.props.can.create"
+                        t-on-click="() => this.props.onAction('add')" title="New task at the same level (after the selected task)">
+                    <i class="oi me-1" data-icon="add" aria-hidden="true"/>New Task
+                </button>
+                <button class="btn btn-secondary o_lgantt_btn_subtask" t-att-disabled="!this.props.can.subtask"
+                        t-on-click="() => this.props.onAction('subtask')" title="New sub-task of the selected task">
+                    <i class="oi me-1" data-icon="subdirectory_arrow_right" aria-hidden="true"/>Sub-task
+                </button>
+            </div>
+            <div class="btn-group btn-group-sm" role="group">
+                <button class="btn btn-secondary o_lgantt_btn_indent" t-att-disabled="!this.props.can.move" t-on-click="() => this.props.onAction('indent')" title="Indent">
+                    <i class="oi" data-icon="format_indent_increase" aria-hidden="true"/><span class="d-none d-xl-inline ms-1">Indent</span>
+                </button>
+                <button class="btn btn-secondary o_lgantt_btn_outdent" t-att-disabled="!this.props.can.move" t-on-click="() => this.props.onAction('outdent')" title="Outdent">
+                    <i class="oi" data-icon="format_indent_decrease" aria-hidden="true"/><span class="d-none d-xl-inline ms-1">Outdent</span>
+                </button>
+                <button class="btn btn-secondary o_lgantt_btn_up" t-att-disabled="!this.props.can.move" t-on-click="() => this.props.onAction('up')" title="Move up">
+                    <i class="oi" data-icon="arrow_upward" aria-hidden="true"/>
+                </button>
+                <button class="btn btn-secondary o_lgantt_btn_down" t-att-disabled="!this.props.can.move" t-on-click="() => this.props.onAction('down')" title="Move down">
+                    <i class="oi" data-icon="arrow_downward" aria-hidden="true"/>
+                </button>
+            </div>
+            <div class="btn-group btn-group-sm" role="group">
+                <button class="btn btn-secondary o_lgantt_btn_expand" t-on-click="() => this.props.onAction('expandAll')" title="Expand all">
+                    <i class="oi" data-icon="keyboard_arrow_down" aria-hidden="true"/><span class="d-none d-xl-inline ms-1">Expand</span>
+                </button>
+                <button class="btn btn-secondary o_lgantt_btn_collapse" t-on-click="() => this.props.onAction('collapseAll')" title="Collapse all">
+                    <i class="oi" data-icon="keyboard_arrow_right" aria-hidden="true"/><span class="d-none d-xl-inline ms-1">Collapse</span>
+                </button>
+            </div>
+            <div class="btn-group btn-group-sm ms-md-2" role="group">
+                <button class="btn btn-secondary o_lgantt_btn_today" t-on-click="() => this.props.onAction('today')" title="Scroll to today">Today</button>
+                <t t-foreach="this.scales" t-as="scale" t-key="scale.name">
+                    <button t-attf-class="btn o_lgantt_btn_scale o_lgantt_scale_{{ scale.name }} {{ this.props.scale === scale.name ? 'btn-primary active' : 'btn-secondary' }}"
+                            t-att-aria-pressed="this.props.scale === scale.name ? 'true' : 'false'"
+                            t-on-click="() => this.props.onScale(scale.name)" t-out="scale.label"/>
+                </t>
+                <button class="btn btn-secondary o_lgantt_btn_fit" t-on-click="() => this.props.onAction('fit')" title="Zoom to fit all tasks">
+                    <i class="oi" data-icon="width" aria-hidden="true"/>
+                </button>
+            </div>
+            <div class="ms-auto d-flex align-items-center gap-1">
+                <Dropdown>
+                    <button class="btn btn-sm btn-secondary o_lgantt_btn_columns" title="Columns">
+                        <i class="oi me-1" data-icon="view_column" aria-hidden="true"/>Columns
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="px-3 py-1 o_lgantt_columns_menu">
+                            <t t-foreach="this.props.columns" t-as="column" t-key="column.name">
+                                <div class="form-check" t-if="column.name !== 'name'">
+                                    <input class="form-check-input" type="checkbox" t-att-id="'lgantt_col_' + column.name"
+                                           t-att-checked="column.visible" t-on-change="() => this.props.onToggleColumn(column.name)"/>
+                                    <label class="form-check-label" t-att-for="'lgantt_col_' + column.name" t-out="column.label"/>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </Dropdown>
+                <button t-attf-class="btn btn-sm {{ this.props.showLabels ? 'btn-primary' : 'btn-secondary' }} o_lgantt_btn_labels"
+                        t-on-click="() => this.props.onAction('labels')" title="Show task names and assignees next to the bars">
+                    <i class="oi" data-icon="label" aria-hidden="true"/>
+                </button>
+                <button class="btn btn-sm btn-secondary o_lgantt_btn_fullscreen" t-on-click="() => this.props.onAction('fullscreen')" title="Full screen">
+                    <i class="oi" t-att-data-icon="this.props.fullscreen ? 'fullscreen_exit' : 'fullscreen'" aria-hidden="true"/>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

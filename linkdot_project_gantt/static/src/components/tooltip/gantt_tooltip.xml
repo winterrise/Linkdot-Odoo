@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_gantt.GanttTooltip">
+        <div class="o_lgantt_tooltip popover show bs-popover-auto p-2 shadow position-fixed pe-none" t-att-style="this.style" role="tooltip">
+            <div class="fw-bold mb-1 text-truncate" t-out="this.row.name"/>
+            <div t-if="this.props.values" class="small text-primary mb-1">
+                <i class="oi me-1" data-icon="width" aria-hidden="true"/>
+                <t t-if="this.props.mode === 'progress'">Completion</t>
+                <t t-else="">New schedule</t>
+            </div>
+            <table class="small o_lgantt_tooltip_table">
+                <t t-foreach="this.lines" t-as="line" t-key="line_index">
+                    <tr>
+                        <th class="pe-2 text-muted fw-normal text-nowrap" t-out="line[0]"/>
+                        <td t-out="line[1]"/>
+                    </tr>
+                </t>
+            </table>
+        </div>
+    </t>
+</templates>

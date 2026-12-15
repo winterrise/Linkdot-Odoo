@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_view_linkdot_gantt" model="ir.ui.view">
+        <field name="name">project.task.linkdot.gantt</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <linkdot_gantt string="Gantt" default_scale="week"/>
+        </field>
+    </record>
+
+    <!-- Task actions: Gantt right after list/kanban.  The view is removed from the
+         projects that do not use it (project.project.action_view_tasks). -->
+    <record id="project.act_project_project_2_project_task_all" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,linkdot_gantt,form,calendar,pivot,graph,activity</field>
+    </record>
+    <record id="project.action_view_my_task" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,linkdot_gantt,form,calendar,activity,pivot,graph</field>
+    </record>
+    <record id="project.action_view_all_task" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,linkdot_gantt,form,calendar,activity,pivot,graph</field>
+    </record>
+</odoo>
