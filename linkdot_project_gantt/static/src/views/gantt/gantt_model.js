@@ -51,6 +51,8 @@ export class GanttModel extends Model {
     }
 
     _process(data) {
+        // changes on every load so that the renderer re-renders after a new search
+        this.version = (this.version || 0) + 1;
         this.data = data;
         this.today = parseDay(data.today);
         this.rangeStart = parseDay(data.range.start);
