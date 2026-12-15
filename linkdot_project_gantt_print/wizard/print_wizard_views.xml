@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="linkdot_gantt_print_wizard_form" model="ir.ui.view">
+        <field name="name">linkdot.gantt.print.wizard.form</field>
+        <field name="model">linkdot.gantt.print.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print the Gantt Chart">
+                <field name="domain" invisible="1"/>
+                <field name="baseline_choice" invisible="1"/>
+                <field name="has_baseline" invisible="1"/>
+                <field name="has_dependencies" invisible="1"/>
+                <group>
+                    <group string="Page">
+                        <field name="title"/>
+                        <field name="paper" widget="radio" options="{'horizontal': true}"/>
+                        <field name="orientation" widget="radio" options="{'horizontal': true}"/>
+                        <label for="date_from" string="Period"/>
+                        <div class="d-flex align-items-center gap-2">
+                            <field name="date_from" class="w-auto"/>
+                            <span>–</span>
+                            <field name="date_to" class="w-auto"/>
+                        </div>
+                        <field name="task_count"/>
+                    </group>
+                    <group string="Content">
+                        <field name="col_duration"/>
+                        <field name="col_dates"/>
+                        <field name="col_users"/>
+                        <field name="col_progress"/>
+                        <field name="show_baseline" invisible="not has_baseline"/>
+                        <field name="show_links" invisible="not has_dependencies"/>
+                        <field name="show_critical" invisible="not has_dependencies"/>
+                    </group>
+                </group>
+                <div class="text-muted small">
+                    The tasks of the chart are printed as filtered, with every summary task expanded.
+                    The whole period fits the width of the page; the rows continue on the following pages.
+                </div>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="linkdot_gantt_print_wizard_action" model="ir.actions.act_window">
+        <field name="name">Print the Gantt Chart</field>
+        <field name="res_model">linkdot.gantt.print.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

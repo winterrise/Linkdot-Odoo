@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_gantt">
+        <!-- no Bootstrap container: the pages use the whole printable width -->
+        <t t-set="body_classname" t-value="'o_lgantt_print_body'"/>
+        <t t-call="web.report_layout">
+            <t t-foreach="pages_per_doc" t-as="pages">
+                <div class="article o_lgantt_print" t-att-data-oe-lang="lang">
+                    <t t-foreach="pages" t-as="svg">
+                        <div class="page" t-att-style="'margin: 0; padding: 0; page-break-inside: avoid;' + (' page-break-after: always;' if not svg_last or not pages_last else '')">
+                            <t t-out="svg"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+    <!-- one report per paper format (a report has a single paper format) -->
+    <template id="gantt_pdf_a4_landscape"><t t-call="linkdot_project_gantt_print.report_gantt"/></template>
+    <template id="gantt_pdf_a4_portrait"><t t-call="linkdot_project_gantt_print.report_gantt"/></template>
+    <template id="gantt_pdf_a3_landscape"><t t-call="linkdot_project_gantt_print.report_gantt"/></template>
+    <template id="gantt_pdf_a3_portrait"><t t-call="linkdot_project_gantt_print.report_gantt"/></template>
+</odoo>
