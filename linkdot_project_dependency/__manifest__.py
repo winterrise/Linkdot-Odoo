@@ -1,6 +1,6 @@
 {
     'name': 'Project Gantt Dependencies',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Services/Project',
     'summary': 'Finish-to-start, start-to-start, finish-to-finish and start-to-finish links with lag on the Project Gantt chart',
     'description': """

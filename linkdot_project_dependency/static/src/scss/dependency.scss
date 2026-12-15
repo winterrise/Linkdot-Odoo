@@ -82,3 +82,31 @@
     z-index: 1070;
     max-width: none;
 }
+
+// ---------------------------------------------------------------------
+// Critical path (shown with the toolbar button)
+// ---------------------------------------------------------------------
+.o_lgantt {
+    --lgantt-critical: #c5221f;
+}
+
+.o_lgantt_bar.o_lgantt_bar_critical {
+    // a red ring: the colours of the bar keep their meaning (late, done, summary)
+    box-shadow: 0 0 0 2px var(--lgantt-critical);
+}
+
+.o_lgantt_link.o_lgantt_link_critical {
+    .o_lgantt_link_line {
+        stroke: var(--lgantt-critical);
+        stroke-width: 2;
+    }
+    .o_lgantt_link_arrow {
+        fill: var(--lgantt-critical);
+    }
+}
+
+.o_lgantt_grid_row.o_lgantt_row_critical .o_lgantt_col_wbs {
+    color: var(--lgantt-critical);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--lgantt-critical);
+}

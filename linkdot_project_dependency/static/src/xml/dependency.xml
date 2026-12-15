@@ -4,7 +4,7 @@
     <t t-inherit="linkdot_project_gantt.Timeline" t-inherit-mode="extension">
         <xpath expr="//svg[hasclass('o_lgantt_overlay')]" position="inside">
             <t t-foreach="this.linkPaths()" t-as="lp" t-key="lp.key">
-                <g class="o_lgantt_link" t-att-class="{ o_lgantt_link_violated: lp.link.violated }">
+                <g class="o_lgantt_link" t-att-class="{ o_lgantt_link_violated: lp.link.violated, o_lgantt_link_critical: this.isCriticalLink(lp.link) }">
                     <title t-out="lp.title"/>
                     <path class="o_lgantt_link_hit" t-att-d="lp.d" t-on-click="(ev) => this.onLinkClick(ev, lp.link)"/>
                     <path class="o_lgantt_link_line" t-att-d="lp.d"/>
@@ -30,6 +30,25 @@
         <xpath expr="//div[hasclass('o_lgantt')]" position="inside">
             <LinkEditor t-if="this.model.linkEditor" t-key="this.model.linkEditor.link.key"
                         editor="this.model.linkEditor" model="this.model"/>
+        </xpath>
+    </t>
+
+    <!-- critical path button, before the labels button -->
+    <t t-inherit="linkdot_project_gantt.GanttToolbar" t-inherit-mode="extension">
+        <xpath expr="//button[contains(@t-attf-class, 'o_lgantt_btn_labels')]" position="before">
+            <button t-if="this.props.criticalAvailable"
+                    t-attf-class="btn btn-sm {{ this.props.criticalPath ? 'btn-primary' : 'btn-secondary' }} o_lgantt_btn_critical"
+                    t-att-aria-pressed="this.props.criticalPath ? 'true' : 'false'"
+                    t-on-click="() => this.props.onAction('criticalPath')"
+                    title="Highlight the critical path: the tasks that would delay the end of the project if they slipped">
+                Critical Path
+            </button>
+        </xpath>
+    </t>
+    <t t-inherit="linkdot_project_gantt.GanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//GanttToolbar" position="attributes">
+            <attribute name="criticalPath">this.model.criticalPath</attribute>
+            <attribute name="criticalAvailable">this.model.criticalAvailable</attribute>
         </xpath>
     </t>
 

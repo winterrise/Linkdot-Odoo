@@ -19,6 +19,29 @@ No Enterprise code, no CDN, no core change.
 - Not moved: summary tasks (their dates come from their children), closed tasks (done or
   cancelled), unscheduled tasks, and tasks in projects without the Gantt or the dependencies.
   If a task to move cannot be modified by the user, the whole change is refused.
+- **Critical path** (toolbar button): the tasks that would delay the end of the project if they
+  slipped get a red ring, the links that drive them are red, and their WBS is marked in red.
+  Optional "Total Float (days)" column. See below.
+
+## Critical path
+
+Computed by the server on every load, on the whole network of each displayed project (all the
+tasks the user can read, whatever the search filters), with the critical path method on working days:
+
+- The current dates are the early dates; the late dates come from a backward pass from the end of
+  the project (the latest finish of its tasks). The total float is the number of working days a
+  task can slip without delaying that end, following its links (types and lags) and each project's
+  working schedule.
+- Critical: total float of 0 or less. Negative float means a link is already not respected.
+- Done tasks stay in the network but are never critical; cancelled and unscheduled tasks are left out.
+- A summary task is two nodes (its start and its finish) tied to its sub-tasks, so links to or from
+  summary tasks count; a summary task shows the smallest float of its sub-tasks and is critical when
+  one of them is.
+- A link is critical when both tasks are critical and it is the one that holds the successor.
+- Project milestones and deadlines are not used as the end of the project.
+- 1,000 tasks and 890 links: about 0.26 s for the critical path, 0.54 s for the whole Gantt load.
+
+`linkdot_gantt_load` returns `total_float` and `critical` on each task row and `critical` on each link.
 
 ## Data model
 
@@ -53,10 +76,11 @@ methods, which check the access rights of both tasks (read on both, write on the
 odoo -d <test db> -i linkdot_project_dependency --test-tags /linkdot_project_dependency --stop-after-init
 ```
 
-24 tests: working-day rules for each link type, forward pushing (chains, summary
+37 tests: working-day rules for each link type, forward pushing (chains, summary
 predecessors, closed / summary / unscheduled successors, other projects), RPC validation
 (invalid type or lag, self link, duplicate, reverse link, cycle), access rights (read-only
-user, successor the user cannot modify), Gantt data. The frontend was tested in a browser.
+user, successor the user cannot modify), Gantt data, critical path (float of chains, lead, SS,
+summary predecessor, negative float, done and cancelled tasks, filtered load, 1,000-task timing). The frontend was tested in a browser.
 
 ## License
 

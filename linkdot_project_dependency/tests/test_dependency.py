@@ -235,3 +235,183 @@ class TestDependencyRpc(ScheduleCase):
         self.assertEqual(len(data['links']), 1)
         self.assertTrue(call_kw(Task, 'linkdot_dependency_delete', [pred, succ], {}))
         self.assertFalse(self.tasks['1.3'].depend_on_ids)
+
+
+@tagged('post_install', '-at_install', 'linkdot_project_dependency')
+class TestCriticalPath(ScheduleCase):
+    """Critical path of the reference project.  Without links, the project
+    finishes on Friday 2027-06-04 with 4.3 (結案報告)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.project.allow_task_dependencies = True
+
+    def link(self, pred, succ, link_type='fs', lag=0):
+        self.env['project.task'].linkdot_dependency_create(self.tasks[pred].id, self.tasks[succ].id, link_type, lag)
+
+    def analyse(self):
+        self.env.invalidate_all()
+        tasks, links = self.env['project.task']._critical_path(self.project)
+        code_of = {task.id: code for code, task in self.tasks.items()}
+        return ({code_of[tid]: value for tid, value in tasks.items()},
+                {(code_of[p], code_of[s]): value for (p, s), value in links.items()})
+
+    def test_rules_offset(self):
+        cal = self.project._get_working_calendar()
+        self.assertEqual(rules.working_day_offset(cal, self.d('2027-03-05'), self.d('2027-03-08')), 1)
+        self.assertEqual(rules.working_day_offset(cal, self.d('2027-03-08'), self.d('2027-03-05')), -1)
+        self.assertEqual(rules.working_day_offset(cal, self.d('2027-03-08'), self.d('2027-03-08')), 0)
+
+    def test_without_links(self):
+        tasks, links = self.analyse()
+        self.assertEqual(tasks['4.3'], (0, True))
+        self.assertEqual(tasks['4.2'], (5, False))   # finishes Fri 05-28, one week before the end
+        self.assertEqual(tasks['4.1'], (10, False))
+        self.assertTrue(tasks['4'][1])                # summary of a critical task
+        self.assertFalse(tasks['1'][1])
+        self.assertEqual(links, {})
+
+    def test_finish_to_start_chain(self):
+        self.link('4.1', '4.3')
+        self.link('4.2', '4.3')
+        tasks, links = self.analyse()
+        self.assertEqual(tasks['4.2'], (0, True))
+        self.assertEqual(tasks['4.1'], (5, False))
+        self.assertTrue(links[('4.2', '4.3')])
+        self.assertFalse(links[('4.1', '4.3')])
+
+    def test_chain_float_is_shared(self):
+        for pred, succ in (('1.1', '1.2'), ('1.2', '1.3'), ('1.3', '2.1'), ('2.1', '4.3')):
+            self.link(pred, succ)
+        tasks, links = self.analyse()
+        # 2.1 finishes 03-19, 4.3 starts 05-31: 10 weeks of float along the whole chain
+        for code in ('1.1', '1.2', '1.3', '2.1'):
+            self.assertEqual(tasks[code], (50, False), code)
+        self.assertFalse(any(links.values()))
+
+    def test_lead(self):
+        self.link('4.2', '4.3', 'fs', -2)
+        tasks, _links = self.analyse()
+        self.assertEqual(tasks['4.2'][0], 2)
+
+    def test_start_to_start(self):
+        self.link('3.1', '3.2', 'ss', 0)
+        tasks, _links = self.analyse()
+        self.assertEqual(tasks['3.2'][0], 20)  # finishes 05-07
+        self.assertEqual(tasks['3.1'][0], 20)  # can start as late as 3.2
+
+    def test_summary_predecessor(self):
+        # 2 (宣傳製作) finishes 04-15 with 2.3.3; 3.3 on 04-20 waits for it
+        self.link('2', '3.3')
+        self.link('3.3', '4.3')
+        tasks, links = self.analyse()
+        self.assertEqual(tasks['3.3'][0], 28)
+        self.assertEqual(tasks['2.3.3'][0], 30)   # 2 days of gap before 3.3
+        self.assertEqual(tasks['2.2'][0], 44)     # finishes 03-26, 14 days before its parent
+        self.assertEqual(tasks['2'][0], 30)
+        self.assertIn(('2', '3.3'), links)
+
+    def test_negative_float(self):
+        self.link('4.2', '4.3')
+        # moving the successor earlier breaks the link (it is not pulled back)
+        self.tasks['4.3'].write({'schedule_start': '2027-05-24'})
+        tasks, links = self.analyse()
+        self.assertEqual(tasks['4.3'], (0, True))
+        self.assertEqual(tasks['4.2'], (-5, True))
+        self.assertTrue(links[('4.2', '4.3')])
+
+    def test_done_and_cancelled(self):
+        self.link('4.2', '4.3')
+        self.tasks['4.3'].state = '1_done'
+        tasks, links = self.analyse()
+        self.assertEqual(tasks['4.3'], (0, False))  # done: never critical
+        self.assertTrue(tasks['4.2'][1])
+        self.assertFalse(links[('4.2', '4.3')])
+        self.tasks['4.3'].state = '1_canceled'
+        tasks, _links = self.analyse()
+        self.assertNotIn('4.3', tasks)
+        self.assertEqual(tasks['4.2'], (0, True))  # now the last task of the project
+
+    def test_project_without_dependencies(self):
+        self.project.allow_task_dependencies = False
+        self.assertEqual(self.env['project.task']._critical_path(self.project), ({}, {}))
+
+    def test_gantt_load_filtered(self):
+        self.link('4.2', '4.3')
+        user = new_test_user(self.env, 'cp_reader', groups='project.group_project_user')
+        Task = self.env['project.task'].with_user(user)
+        data = Task.linkdot_gantt_load([('project_id', '=', self.project.id), ('name', '=', '財務核銷')])
+        rows = {row['id']: row for group in data['groups'] for row in group['rows']}
+        row = rows[self.tasks['4.2'].id]
+        # computed on the whole project, not only on the filtered rows
+        self.assertEqual((row['total_float'], row['critical']), (0, True))
+        data = Task.linkdot_gantt_load([('project_id', '=', self.project.id)])
+        link = next(l for l in data['links'] if l['pred'] == self.tasks['4.2'].id)
+        self.assertTrue(link['critical'])
+        rows = {row['id']: row for group in data['groups'] for row in group['rows']}
+        self.assertEqual(rows[self.tasks['1.1'].id]['critical'], False)
+
+    def test_performance_1000_tasks(self):
+        import logging
+        import time
+        project = self.env['project.project'].create({
+            'name': 'Load test', 'allow_gantt': True, 'allow_task_dependencies': True,
+            'schedule_calendar_id': self.calendar.id,
+        })
+        Task = self.env['project.task'].with_context(linkdot_dependency_no_push=True)
+        parents = Task.create([{"name": f"Phase {i}", "project_id": project.id} for i in range(100)])
+        index = rules.WorkingDayIndex(project._get_working_calendar())
+        # 10 streams of 10 phases; each phase is a chain of 9 tasks of 2-4 days, scheduled in sequence
+        vals = []
+        for i, parent in enumerate(parents):
+            if i % 10 == 0:
+                cursor = date(2027, 3, 1)
+            for j in range(9):
+                duration = 2 + j % 3
+                vals.append({"name": f"T{i}.{j}", "project_id": project.id, "parent_id": parent.id,
+                             "schedule_start": cursor, "schedule_duration": duration})
+                cursor = index.shift(index.add_working_days(cursor, duration), 1)
+        children = Task.create(vals)
+        rows = []
+        for i in range(100):
+            chain = children[i * 9:(i + 1) * 9]
+            rows += [(chain[k + 1].id, chain[k].id) for k in range(8)]
+            if i % 10:
+                rows.append((children[i * 9].id, children[i * 9 - 1].id))
+        self.env.flush_all()
+        self.env.cr.executemany('INSERT INTO task_dependencies_rel (task_id, depends_on_id) VALUES (%s, %s)', rows)
+        self.env.invalidate_all()
+        started = time.time()
+        self.env["project.task"].linkdot_gantt_load([("project_id", "=", project.id)])
+        load_time = time.time() - started
+        self.env.invalidate_all()
+        started = time.time()
+        tasks, links = self.env["project.task"]._critical_path(project)
+        elapsed = time.time() - started
+        logging.getLogger(__name__).info("Gantt load with critical path: %.2fs", load_time)
+        logging.getLogger(__name__).info('critical path of %s tasks / %s links: %.2fs', len(tasks), len(links), elapsed)
+        self.assertEqual(len(tasks), 1000)
+        self.assertEqual(len(links), len(rows))
+        self.assertTrue(tasks[children[-1].id][1])  # the end of the last chain is critical
+        self.assertLess(elapsed, 3)
+
+    def test_working_day_index_matches_calendar(self):
+        cal = self.project._get_working_calendar()
+        index = rules.WorkingDayIndex(cal)
+        base = self.d('2027-03-06')  # a Saturday
+        for delta in range(-30, 30, 3):
+            day = base + rules.timedelta(days=delta)
+            self.assertEqual(index.next_working_day(day), cal.next_working_day(day))
+            self.assertEqual(index.previous_working_day(day), cal.previous_working_day(day))
+            for offset in (-700, -3, -1, 0, 1, 4, 900):
+                walked = cal.next_working_day(day)
+                for _i in range(abs(offset)):
+                    walked = (cal.next_working_day(walked + rules.ONE_DAY) if offset > 0
+                              else cal.previous_working_day(walked - rules.ONE_DAY))
+                self.assertEqual(index.shift(day, offset), walked, (day, offset))
+            for duration in (1, 2, 7):
+                self.assertEqual(index.add_working_days(day, duration), cal.add_working_days(day, duration))
+                self.assertEqual(index.subtract_working_days(day, duration), cal.subtract_working_days(day, duration))
+            self.assertEqual(index.count_working_days(day, base + rules.timedelta(days=40)),
+                             cal.count_working_days(day, base + rules.timedelta(days=40)))

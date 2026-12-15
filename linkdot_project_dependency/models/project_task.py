@@ -7,7 +7,7 @@ from odoo.addons.linkdot_project_schedule.services.schedule_rules import FINISH,
 from odoo.addons.project.models.project_task import CLOSED_STATES
 
 from ..services import dependency_rules
-from ..services.dependency_rules import FS, LINK_TYPES
+from ..services.dependency_rules import FF, FS, LINK_TYPES, SF, SS
 
 MAX_PUSH_ROUNDS = 50
 NO_PUSH = 'linkdot_dependency_no_push'
@@ -257,6 +257,103 @@ class ProjectTask(models.Model):
                             'link_type': link_type, 'lag': lag})
 
     # ------------------------------------------------------------------
+    # Critical path
+    # ------------------------------------------------------------------
+    @api.model
+    def _critical_path(self, projects):
+        """Total float and critical flag of the tasks of ``projects``.
+
+        The network holds the tasks of these projects that the user can read and
+        that are scheduled and not cancelled; done tasks keep their place in it
+        but are never critical.  A summary task is two nodes, its start and its
+        finish, tied to its sub-tasks, so that links to and from summary tasks
+        count.
+
+        :return: ``(tasks, links)``: ``{task_id: (total_float or None, critical)}`` and
+            ``{(pred_id, succ_id): critical}``
+        """
+        projects = projects.filtered(lambda p: p.allow_gantt and p.allow_task_dependencies)
+        if not projects:
+            return {}, {}
+        tasks = self.search([('project_id', 'in', projects.ids), ('state', '!=', '1_canceled')])
+        dates = tasks._dependency_dates()
+        tasks = tasks.filtered(lambda t: dates[t.id][0] and dates[t.id][1])
+        by_id = {task.id: task for task in tasks}
+        calendars = {project.id: dependency_rules.WorkingDayIndex(project._get_working_calendar())
+                     for project in projects}
+        project_finish = {}
+        for task in tasks:
+            finish = dates[task.id][1]
+            project_finish[task.project_id.id] = max(project_finish.get(task.project_id.id, finish), finish)
+
+        def start_node(task_id):
+            return ('s', task_id) if by_id[task_id].is_summary_task else ('t', task_id)
+
+        def finish_node(task_id):
+            return ('f', task_id) if by_id[task_id].is_summary_task else ('t', task_id)
+
+        nodes = {}
+        node_project = {}
+        edges = []
+        for task in tasks:
+            start, finish, duration = dates[task.id]
+            project_id = task.project_id.id
+            if task.is_summary_task:
+                for key, day in ((('s', task.id), start), (('f', task.id), finish)):
+                    nodes[key] = {'start': day, 'finish': day, 'duration': 1,
+                                  'project_finish': project_finish[project_id]}
+                    node_project[key] = project_id
+                for child in task.child_ids:
+                    if child.id in by_id:
+                        # sub-tasks start after the start of their parent and finish before its finish
+                        edges.append((('s', task.id), start_node(child.id), SS, 0, None))
+                        edges.append((finish_node(child.id), ('f', task.id), FF, 0, None))
+            else:
+                nodes[('t', task.id)] = {'start': start, 'finish': finish, 'duration': duration,
+                                         'project_finish': project_finish[project_id]}
+                node_project[('t', task.id)] = project_id
+        for pred, succ, link_type, lag in self._dependency_links(list(by_id)):
+            if pred in by_id and succ in by_id:
+                source = start_node(pred) if link_type in (SS, SF) else finish_node(pred)
+                target = start_node(succ) if link_type in (FS, SS) else finish_node(succ)
+                edges.append((source, target, link_type, lag, (pred, succ)))
+
+        floats, link_slacks = dependency_rules.total_float(
+            nodes, edges, lambda key: calendars[node_project[key]])
+
+        result = {}
+        for task in tasks:
+            if task.is_summary_task:
+                values = [floats[('s', task.id)], floats[('f', task.id)]]
+                values = [v for v in values if v is not None]
+                value = min(values) if values else None
+            else:
+                value = floats[('t', task.id)]
+            critical = value is not None and value <= 0 and task.state not in CLOSED_STATES
+            result[task.id] = [value, critical]
+        # a summary task shows the smallest float of its sub-tasks and is critical
+        # when one of them is (deepest tasks first)
+        def depth(task):
+            level = 0
+            while task.parent_id:
+                task, level = task.parent_id, level + 1
+            return level
+
+        for task in sorted(tasks, key=depth, reverse=True):
+            parent = result.get(task.parent_id.id)
+            if parent is None:
+                continue
+            value, critical = result[task.id]
+            if value is not None and (parent[0] is None or value < parent[0]):
+                parent[0] = value
+            parent[1] = parent[1] or critical
+        links = {}
+        for key, slack in link_slacks.items():
+            pred, succ = key
+            links[key] = bool(slack <= 0 and result[pred][1] and result[succ][1])
+        return {task_id: tuple(value) for task_id, value in result.items()}, links
+
+    # ------------------------------------------------------------------
     # Gantt data
     # ------------------------------------------------------------------
     @api.model
@@ -303,5 +400,11 @@ class ProjectTask(models.Model):
                 'violated': not respected,
                 'can_write': bool(s['can_write'] and allowed.get(project.id) and project.allow_gantt),
             })
+        # critical path, on the whole network of each project (not only the filtered rows)
+        critical_tasks, critical_links = self._critical_path(projects)
+        for task_id, row in rows.items():
+            row['total_float'], row['critical'] = critical_tasks.get(task_id, (None, False))
+        for link in links:
+            link['critical'] = critical_links.get((link['pred'], link['succ']), False)
         data['links'] = links
         return data

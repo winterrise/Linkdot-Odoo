@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 05:43+0000\n"
-"PO-Revision-Date: 2026-12-15 05:43+0000\n"
+"POT-Creation-Date: 2026-12-15 06:37+0000\n"
+"PO-Revision-Date: 2026-12-15 06:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -77,6 +77,12 @@ msgstr "建立者"
 #: model:ir.model.fields,field_description:linkdot_project_dependency.field_linkdot_task_dependency__create_date
 msgid "Created on"
 msgstr "建立於"
+
+#. module: linkdot_project_dependency
+#. odoo-javascript
+#: code:addons/linkdot_project_dependency/static/src/xml/dependency.xml:0
+msgid "Critical Path"
+msgstr "要徑"
 
 #. module: linkdot_project_dependency
 #: model:ir.model.fields,field_description:linkdot_project_dependency.field_linkdot_task_dependency__depends_on_id
@@ -153,6 +159,14 @@ msgstr "在專案甘特圖上建立 FS／SS／FF／SF 任務相依與延遲天�
 #: code:addons/linkdot_project_dependency/static/src/xml/dependency.xml:0
 msgid "From"
 msgstr "從"
+
+#. module: linkdot_project_dependency
+#. odoo-javascript
+#: code:addons/linkdot_project_dependency/static/src/xml/dependency.xml:0
+msgid ""
+"Highlight the critical path: the tasks that would delay the end of the "
+"project if they slipped"
+msgstr "標示要徑：這些任務只要延誤，整個專案就會跟著延後"
 
 #. module: linkdot_project_dependency
 #: model:ir.model.fields,field_description:linkdot_project_dependency.field_linkdot_task_dependency__id
@@ -311,6 +325,12 @@ msgstr "至"
 
 #. module: linkdot_project_dependency
 #. odoo-javascript
+#: code:addons/linkdot_project_dependency/static/src/js/critical_path.js:0
+msgid "Total Float (days)"
+msgstr "寬裕時間（天）"
+
+#. module: linkdot_project_dependency
+#. odoo-javascript
 #: code:addons/linkdot_project_dependency/static/src/xml/dependency.xml:0
 #: model:ir.model.fields,field_description:linkdot_project_dependency.field_linkdot_task_dependency__link_type
 msgid "Type"
@@ -350,3 +370,9 @@ msgstr ""
 #: model:ir.model.fields,help:linkdot_project_dependency.field_linkdot_task_dependency__lag
 msgid "Working days between the two tasks; negative for a lead (overlap)."
 msgstr "兩個任務之間的工作天數；負數表示提前（重疊）。"
+
+#. module: linkdot_project_dependency
+#. odoo-javascript
+#: code:addons/linkdot_project_dependency/static/src/js/critical_path.js:0
+msgid "critical task"
+msgstr "要徑任務"
