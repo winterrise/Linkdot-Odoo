@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- one paper format per paper and orientation; small margins, no header -->
+    <record id="paperformat_a4_landscape" model="report.paperformat">
+        <field name="name">Gantt A4 landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+    <record id="paperformat_a4_portrait" model="report.paperformat">
+        <field name="name">Gantt A4 portrait</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+    <record id="paperformat_a3_landscape" model="report.paperformat">
+        <field name="name">Gantt A3 landscape</field>
+        <field name="format">A3</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+    <record id="paperformat_a3_portrait" model="report.paperformat">
+        <field name="name">Gantt A3 portrait</field>
+        <field name="format">A3</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="report_gantt_a4_landscape" model="ir.actions.report">
+        <field name="name">Gantt Chart (A4 landscape)</field>
+        <field name="model">linkdot.gantt.print.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">linkdot_project_gantt_print.gantt_pdf_a4_landscape</field>
+        <field name="paperformat_id" ref="paperformat_a4_landscape"/>
+    </record>
+    <record id="report_gantt_a4_portrait" model="ir.actions.report">
+        <field name="name">Gantt Chart (A4 portrait)</field>
+        <field name="model">linkdot.gantt.print.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">linkdot_project_gantt_print.gantt_pdf_a4_portrait</field>
+        <field name="paperformat_id" ref="paperformat_a4_portrait"/>
+    </record>
+    <record id="report_gantt_a3_landscape" model="ir.actions.report">
+        <field name="name">Gantt Chart (A3 landscape)</field>
+        <field name="model">linkdot.gantt.print.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">linkdot_project_gantt_print.gantt_pdf_a3_landscape</field>
+        <field name="paperformat_id" ref="paperformat_a3_landscape"/>
+    </record>
+    <record id="report_gantt_a3_portrait" model="ir.actions.report">
+        <field name="name">Gantt Chart (A3 portrait)</field>
+        <field name="model">linkdot.gantt.print.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">linkdot_project_gantt_print.gantt_pdf_a3_portrait</field>
+        <field name="paperformat_id" ref="paperformat_a3_portrait"/>
+    </record>
+</odoo>

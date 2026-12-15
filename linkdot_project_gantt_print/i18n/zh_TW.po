@@ -1,0 +1,373 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkdot_project_gantt_print
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 08:52+0000\n"
+"PO-Revision-Date: 2026-12-15 08:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.module.module,description:base.module_linkdot_project_gantt_print
+msgid ""
+"\n"
+"Print the Project Gantt chart to PDF: task table (WBS, names, dates...) and\n"
+"timeline on A4 or A3 paper, landscape or portrait, for a chosen period, with\n"
+"summary tasks, milestones, progress, and -- when the modules are installed --\n"
+"baselines, dependency links and the critical path. Long projects continue on\n"
+"the following pages.\n"
+msgstr ""
+"\n"
+"將專案甘特圖列印成 PDF：任務表（WBS、名稱、日期…）與時間軸，\n"
+"可選 A4 或 A3、橫向或直向、列印期間，包含摘要任務、里程碑、完成率；\n"
+"有安裝相關模組時，也會畫出基準線、相依關係與要徑。\n"
+"任務多時會接續到下一頁。\n"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "%(start)s – %(end)s · printed on %(date)s"
+msgstr "%(start)s – %(end)s · 列印於 %(date)s"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "%(title)s - Gantt"
+msgstr "%(title)s - 甘特圖"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "<span>–</span>"
+msgstr "<span>–</span>"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields.selection,name:linkdot_project_gantt_print.selection__linkdot_gantt_print_wizard__paper__a3
+msgid "A3"
+msgstr "A3"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields.selection,name:linkdot_project_gantt_print.selection__linkdot_gantt_print_wizard__paper__a4
+msgid "A4"
+msgstr "A4"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__col_users
+msgid "Assignees"
+msgstr "負責人"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__show_baseline
+msgid "Baseline"
+msgstr "基準線"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__baseline_choice
+msgid "Baseline Choice"
+msgstr "基準線選擇"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__col_progress
+msgid "Completion"
+msgstr "完成率"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "Content"
+msgstr "內容"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__create_uid
+msgid "Created by"
+msgstr "建立者"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__create_date
+msgid "Created on"
+msgstr "建立於"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__show_critical
+msgid "Critical path"
+msgstr "要徑"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Days"
+msgstr "工期"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__show_links
+msgid "Dependency links"
+msgstr "相依關係線"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a3_landscape__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a3_portrait__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a4_landscape__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a4_portrait__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_report_gantt__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Done"
+msgstr "完成"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__col_duration
+msgid "Duration"
+msgstr "工期"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Finish"
+msgstr "完成"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__date_from
+msgid "From"
+msgstr "從"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.actions.report,name:linkdot_project_gantt_print.report_gantt_a3_landscape
+msgid "Gantt Chart (A3 landscape)"
+msgstr "甘特圖（A3 橫向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.actions.report,name:linkdot_project_gantt_print.report_gantt_a3_portrait
+msgid "Gantt Chart (A3 portrait)"
+msgstr "甘特圖（A3 直向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.actions.report,name:linkdot_project_gantt_print.report_gantt_a4_landscape
+msgid "Gantt Chart (A4 landscape)"
+msgstr "甘特圖（A4 橫向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.actions.report,name:linkdot_project_gantt_print.report_gantt_a4_portrait
+msgid "Gantt Chart (A4 portrait)"
+msgstr "甘特圖（A4 直向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model,name:linkdot_project_gantt_print.model_report_linkdot_project_gantt_print_report_gantt
+msgid "Gantt Chart PDF"
+msgstr "甘特圖 PDF"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model,name:linkdot_project_gantt_print.model_report_linkdot_project_gantt_print_gantt_pdf_a3_landscape
+msgid "Gantt Chart PDF (A3 landscape)"
+msgstr "甘特圖 PDF（A3 橫向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model,name:linkdot_project_gantt_print.model_report_linkdot_project_gantt_print_gantt_pdf_a3_portrait
+msgid "Gantt Chart PDF (A3 portrait)"
+msgstr "甘特圖 PDF（A3 直向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model,name:linkdot_project_gantt_print.model_report_linkdot_project_gantt_print_gantt_pdf_a4_landscape
+msgid "Gantt Chart PDF (A4 landscape)"
+msgstr "甘特圖 PDF（A4 橫向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model,name:linkdot_project_gantt_print.model_report_linkdot_project_gantt_print_gantt_pdf_a4_portrait
+msgid "Gantt Chart PDF (A4 portrait)"
+msgstr "甘特圖 PDF（A4 直向）"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__has_baseline
+msgid "Has Baseline"
+msgstr "有基準線"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__has_dependencies
+msgid "Has Dependencies"
+msgstr "有相依關係"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a3_landscape__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a3_portrait__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a4_landscape__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_gantt_pdf_a4_portrait__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_report_linkdot_project_gantt_print_report_gantt__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Invalid task filter."
+msgstr "任務篩選條件無效。"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields.selection,name:linkdot_project_gantt_print.selection__linkdot_gantt_print_wizard__orientation__landscape
+msgid "Landscape"
+msgstr "橫向"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__write_date
+msgid "Last Updated on"
+msgstr "最後更新於"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__orientation
+msgid "Orientation"
+msgstr "方向"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "Page"
+msgstr "頁面"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Page %(page)s / %(pages)s"
+msgstr "第 %(page)s / %(pages)s 頁"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__paper
+msgid "Paper"
+msgstr "紙張"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "Period"
+msgstr "期間"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields.selection,name:linkdot_project_gantt_print.selection__linkdot_gantt_print_wizard__orientation__portrait
+msgid "Portrait"
+msgstr "直向"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "Print"
+msgstr "列印"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Print at most ten years at once."
+msgstr "一次最多列印十年。"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.actions.act_window,name:linkdot_project_gantt_print.linkdot_gantt_print_wizard_action
+#: model:ir.model,name:linkdot_project_gantt_print.model_linkdot_gantt_print_wizard
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid "Print the Gantt Chart"
+msgstr "列印甘特圖"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.module.module,summary:base.module_linkdot_project_gantt_print
+msgid "Print the Project Gantt chart to PDF"
+msgstr "將專案甘特圖列印成 PDF"
+
+#. module: linkdot_project_gantt_print
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt_print/static/src/xml/gantt_print.xml:0
+msgid "Print the chart to PDF"
+msgstr "將甘特圖列印成 PDF"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Private tasks"
+msgstr "私人任務"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Project Gantt Chart"
+msgstr "專案甘特圖"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.module.module,shortdesc:base.module_linkdot_project_gantt_print
+msgid "Project Gantt PDF"
+msgstr "專案甘特圖 PDF"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Start"
+msgstr "開始"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__col_dates
+msgid "Start and Finish"
+msgstr "開始與完成日"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "Task Name"
+msgstr "任務名稱"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__domain
+msgid "Tasks"
+msgstr "任務"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__task_count
+msgid "Tasks to print"
+msgstr "要列印的任務數"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "The end of the period is before its start."
+msgstr "期間的結束日早於開始日。"
+
+#. module: linkdot_project_gantt_print
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt_print.linkdot_gantt_print_wizard_form
+msgid ""
+"The tasks of the chart are printed as filtered, with every summary task expanded.\n"
+"                    The whole period fits the width of the page; the rows continue on the following pages."
+msgstr "依甘特圖目前的篩選列印任務，摘要任務全部展開。整個期間縮放到頁面寬度；任務多時接續到下一頁。"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,help:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__show_baseline
+msgid "Thin grey bar under each task: the baseline shown on the chart."
+msgstr "每個任務下方的灰色細條：甘特圖上目前顯示的基準線。"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__title
+msgid "Title"
+msgstr "標題"
+
+#. module: linkdot_project_gantt_print
+#: model:ir.model.fields,field_description:linkdot_project_gantt_print.field_linkdot_gantt_print_wizard__date_to
+msgid "To"
+msgstr "到"
+
+#. module: linkdot_project_gantt_print
+#. odoo-python
+#: code:addons/linkdot_project_gantt_print/wizard/print_wizard.py:0
+msgid "WBS"
+msgstr "WBS"

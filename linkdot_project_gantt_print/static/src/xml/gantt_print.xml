@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-inherit="linkdot_project_gantt.GanttToolbar" t-inherit-mode="extension">
+        <xpath expr="//button[contains(@t-attf-class, 'o_lgantt_btn_labels')]" position="before">
+            <button class="btn btn-sm btn-secondary o_lgantt_btn_print" t-on-click="() => this.props.onAction('printPdf')"
+                    title="Print the chart to PDF">
+                <i class="oi" data-icon="print" aria-hidden="true"/>
+            </button>
+        </xpath>
+    </t>
+</templates>
