@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="linkdot_project_baseline_view_list" model="ir.ui.view">
+        <field name="name">linkdot.project.baseline.list</field>
+        <field name="model">linkdot.project.baseline</field>
+        <field name="arch" type="xml">
+            <list string="Baselines" create="false" editable="bottom">
+                <field name="name"/>
+                <field name="project_id" readonly="1"/>
+                <field name="create_date" string="Saved On" readonly="1"/>
+                <field name="create_uid" string="Saved By" readonly="1" widget="many2one_avatar_user"/>
+                <field name="task_count"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="linkdot_project_baseline_view_form" model="ir.ui.view">
+        <field name="name">linkdot.project.baseline.form</field>
+        <field name="model">linkdot.project.baseline</field>
+        <field name="arch" type="xml">
+            <form string="Baseline" create="false">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Original plan"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="1"/>
+                            <field name="create_date" string="Saved On" readonly="1"/>
+                            <field name="create_uid" string="Saved By" readonly="1" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="task_count"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Why this baseline was saved..."/>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="task_id"/>
+                            <field name="start"/>
+                            <field name="finish"/>
+                            <field name="duration"/>
+                            <field name="progress" widget="progressbar"/>
+                            <field name="is_summary" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="linkdot_project_baseline_view_search" model="ir.ui.view">
+        <field name="name">linkdot.project.baseline.search</field>
+        <field name="model">linkdot.project.baseline</field>
+        <field name="arch" type="xml">
+            <search string="Baselines">
+                <field name="name"/>
+                <field name="project_id"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="linkdot_project_baseline_action" model="ir.actions.act_window">
+        <field name="name">Baselines</field>
+        <field name="res_model">linkdot.project.baseline</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_project': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No baseline yet</p>
+            <p>Save a baseline from the Gantt chart of a project to compare the plan with it later.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_linkdot_project_baselines" name="Baselines"
+              parent="project.menu_project_config" action="linkdot_project_baseline_action"
+              groups="project.group_project_manager" sequence="40"/>
+
+    <record id="project_project_view_form_baseline" model="ir.ui.view">
+        <field name="name">project.project.form.linkdot.baseline</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_linkdot_baselines" icon="view_timeline"
+                        groups="project.group_project_manager" invisible="not allow_gantt">
+                    <field name="linkdot_baseline_count" widget="statinfo" string="Baselines"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

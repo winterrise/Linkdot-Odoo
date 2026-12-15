@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the "original plan" of the fundraising project, saved when the website was planned
+         one week earlier than it is now -->
+    <function model="linkdot.project.baseline" name="_demo_original_plan">
+        <value eval="ref('linkdot_project_gantt.demo_project_fundraising')"/>
+        <value eval="[ref('linkdot_project_gantt.demo_task_2_3_1'), ref('linkdot_project_gantt.demo_task_2_3_2'), ref('linkdot_project_gantt.demo_task_2_3_3')]"/>
+        <value>原始計畫</value>
+    </function>
+</odoo>

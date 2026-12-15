@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_linkdot_project_baseline_manager,Baselines (project administrators),linkdot.project.baseline,project.group_project_manager,crud,
+access_linkdot_project_baseline_line_manager,Baseline lines (project administrators),linkdot.project.baseline.line,project.group_project_manager,crud,
+linkdot_project_baseline_company,Baselines: multi-company,linkdot.project.baseline,,crud,"[('project_id.company_id', 'in', company_ids + [False])]"
+linkdot_project_baseline_line_company,Baseline lines: multi-company,linkdot.project.baseline.line,,crud,"[('baseline_id.project_id.company_id', 'in', company_ids + [False])]"
