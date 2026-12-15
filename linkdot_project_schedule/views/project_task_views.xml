@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Task form: "Schedule" page, shown for projects that use the Gantt chart -->
+    <record id="view_task_form_schedule" model="ir.ui.view">
+        <field name="name">project.task.form.linkdot.schedule</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <page name="description_page" position="after">
+                <page name="schedule_page" string="Schedule" invisible="not project_allow_gantt">
+                    <field name="project_allow_gantt" invisible="1"/>
+                    <field name="is_summary_task" invisible="1"/>
+                    <div class="alert alert-info mb-2" role="status" invisible="not is_summary_task">
+                        This is a summary task: its dates, duration and completion are computed from its sub-tasks.
+                        <span invisible="summary_unscheduled_count == 0">
+                            <field name="summary_unscheduled_count" class="d-inline fw-bold"/> sub-task(s) are not scheduled yet.
+                        </span>
+                    </div>
+                    <group>
+                        <group name="schedule_plan">
+                            <field name="wbs_code"/>
+                            <field name="schedule_start" invisible="is_summary_task"/>
+                            <field name="schedule_finish" invisible="is_summary_task"/>
+                            <label for="schedule_duration" invisible="is_summary_task"/>
+                            <div class="o_row" invisible="is_summary_task">
+                                <field name="schedule_duration"/>
+                                <span>working days</span>
+                            </div>
+                            <field name="summary_start" string="Planned Start" invisible="not is_summary_task"/>
+                            <field name="summary_finish" string="Planned Finish" invisible="not is_summary_task"/>
+                            <label for="summary_duration" string="Duration" invisible="not is_summary_task"/>
+                            <div class="o_row" invisible="not is_summary_task">
+                                <field name="summary_duration"/>
+                                <span>working days</span>
+                            </div>
+                        </group>
+                        <group name="schedule_progress">
+                            <field name="physical_progress" widget="progressbar" options="{'editable': true}" invisible="is_summary_task"/>
+                            <field name="summary_progress" string="Completion (%)" widget="progressbar" invisible="not is_summary_task"/>
+                            <field name="date_deadline" string="Deadline" readonly="1"/>
+                            <field name="parent_id" string="Parent Task" readonly="1"/>
+                            <field name="is_summary_task"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- Task list: optional schedule columns -->
+    <record id="project_task_view_list_schedule" model="ir.ui.view">
+        <field name="name">project.task.list.linkdot.schedule</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_task_view_tree_main_base"/>
+        <field name="arch" type="xml">
+            <field name="date_deadline" position="before">
+                <field name="schedule_start" optional="hide"/>
+                <field name="schedule_finish" optional="hide"/>
+                <field name="schedule_duration" optional="hide"/>
+                <field name="physical_progress" widget="progressbar" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Search: schedule filters (available in every task view, including the Gantt chart) -->
+    <record id="view_task_search_form_schedule" model="ir.ui.view">
+        <field name="name">project.task.search.linkdot.schedule</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form_base"/>
+        <field name="arch" type="xml">
+            <filter name="closed_tasks" position="after">
+                <separator/>
+                <filter string="Unscheduled" name="schedule_unscheduled" domain="[('schedule_start', '=', False)]"/>
+                <filter string="Behind Schedule" name="schedule_overdue"
+                        domain="[('schedule_finish', '&lt;', 'today'), ('is_closed', '=', False), ('physical_progress', '&lt;', 100)]"/>
+                <filter string="Planned This Week" name="schedule_this_week"
+                        domain="[('schedule_start', '&lt;=', 'today =week_start +6d'), ('schedule_finish', '&gt;=', 'today =week_start')]"/>
+                <filter string="Planned This Month" name="schedule_this_month"
+                        domain="[('schedule_start', '&lt;=', 'today =1d +1m -1d'), ('schedule_finish', '&gt;=', 'today =1d')]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
