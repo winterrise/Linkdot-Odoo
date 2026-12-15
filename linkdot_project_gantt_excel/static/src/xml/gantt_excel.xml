@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-inherit="linkdot_project_gantt.GanttToolbar" t-inherit-mode="extension">
+        <xpath expr="//button[contains(@t-attf-class, 'o_lgantt_btn_labels')]" position="before">
+            <Dropdown t-if="this.props.excelMenu">
+                <button class="btn btn-sm btn-secondary o_lgantt_btn_excel" title="Export the tasks to Excel, or import them from Excel">
+                    <i class="oi me-1" data-icon="download" aria-hidden="true"/>Excel
+                </button>
+                <t t-set-slot="content">
+                    <div class="py-1">
+                        <button class="dropdown-item o_lgantt_excel_export" t-on-click="() => this.props.onAction({ excel: 'export' })">
+                            Export to Excel
+                        </button>
+                        <button t-if="this.props.excelMenu.canImport" class="dropdown-item o_lgantt_excel_import"
+                                t-on-click="() => this.props.onAction({ excel: 'import' })">
+                            Import from Excel...
+                        </button>
+                    </div>
+                </t>
+            </Dropdown>
+        </xpath>
+    </t>
+    <t t-inherit="linkdot_project_gantt.GanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//GanttToolbar" position="attributes">
+            <attribute name="excelMenu">this.model.excelMenu</attribute>
+        </xpath>
+    </t>
+</templates>

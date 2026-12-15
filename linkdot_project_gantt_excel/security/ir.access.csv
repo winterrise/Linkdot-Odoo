@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_gantt_excel_import_user,Gantt Excel import,linkdot.gantt.excel.import,project.group_project_user,crud,
+access_gantt_excel_import_line_user,Gantt Excel import line,linkdot.gantt.excel.import.line,project.group_project_user,crud,
