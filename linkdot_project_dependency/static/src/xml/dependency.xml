@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- links in the SVG overlay of the timeline -->
+    <t t-inherit="linkdot_project_gantt.Timeline" t-inherit-mode="extension">
+        <xpath expr="//svg[hasclass('o_lgantt_overlay')]" position="inside">
+            <t t-foreach="this.linkPaths()" t-as="lp" t-key="lp.key">
+                <g class="o_lgantt_link" t-att-class="{ o_lgantt_link_violated: lp.link.violated }">
+                    <title t-out="lp.title"/>
+                    <path class="o_lgantt_link_hit" t-att-d="lp.d" t-on-click="(ev) => this.onLinkClick(ev, lp.link)"/>
+                    <path class="o_lgantt_link_line" t-att-d="lp.d"/>
+                    <polygon class="o_lgantt_link_arrow" t-att-points="lp.arrow"/>
+                </g>
+            </t>
+        </xpath>
+    </t>
+
+    <!-- connectors at both ends of a bar, to drag a new link -->
+    <t t-inherit="linkdot_project_gantt.TaskBar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_lgantt_bar')]" position="inside">
+            <t t-if="this.canLink(row)">
+                <span class="o_lgantt_connector o_lgantt_connector_start" title="Drag to another task: start-to-start link"
+                      t-on-pointerdown="(ev) => this.onLinkStart(ev, row, 'start')"/>
+                <span class="o_lgantt_connector o_lgantt_connector_finish" title="Drag to another task: finish-to-start link"
+                      t-on-pointerdown="(ev) => this.onLinkStart(ev, row, 'finish')"/>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-inherit="linkdot_project_gantt.GanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_lgantt')]" position="inside">
+            <LinkEditor t-if="this.model.linkEditor" t-key="this.model.linkEditor.link.key"
+                        editor="this.model.linkEditor" model="this.model"/>
+        </xpath>
+    </t>
+
+    <t t-name="linkdot_project_dependency.LinkEditor">
+        <div class="o_lgantt_link_editor popover position-fixed d-block shadow" role="dialog" t-ref="this.rootRef"
+             t-att-style="this.style" t-on-keydown="this.onKeydown">
+            <div class="popover-header d-flex align-items-center">
+                <span class="flex-grow-1">Task dependency</span>
+                <button type="button" class="btn-close" aria-label="Close" t-on-click="this.close"/>
+            </div>
+            <div class="popover-body">
+                <div class="small mb-2">
+                    <div class="text-truncate"><span class="text-muted">From </span>
+                        <t t-out="this.predecessor.wbs"/> <t t-out="this.predecessor.name"/></div>
+                    <div class="text-truncate"><span class="text-muted">To </span>
+                        <t t-out="this.successor.wbs"/> <t t-out="this.successor.name"/></div>
+                </div>
+                <t t-if="this.link.can_write">
+                    <label class="form-label small mb-1" for="o_lgantt_link_type">Type</label>
+                    <select id="o_lgantt_link_type" class="form-select form-select-sm mb-2" t-on-change="this.onTypeChange">
+                        <t t-foreach="this.types" t-as="type" t-key="type[0]">
+                            <option t-att-value="type[0]" t-att-selected="type[0] === this.state.type" t-out="type[1]"/>
+                        </t>
+                    </select>
+                    <label class="form-label small mb-1" for="o_lgantt_link_lag">Lag (working days, negative = lead)</label>
+                    <input id="o_lgantt_link_lag" type="number" step="1" class="form-control form-control-sm"
+                           t-att-class="{ 'is-invalid': this.state.error }"
+                           t-att-value="this.state.lag" t-on-input="this.onLagInput"/>
+                    <div t-if="this.state.error" class="invalid-feedback">Enter a whole number of working days.</div>
+                    <div t-if="this.link.violated" class="alert alert-warning small py-1 px-2 mt-2 mb-0">
+                        This link is not respected: the second task starts too early.
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="button" class="btn btn-primary btn-sm" t-on-click="this.save">Save</button>
+                        <button type="button" class="btn btn-secondary btn-sm" t-on-click="this.close">Cancel</button>
+                        <button type="button" class="btn btn-link btn-sm text-danger ms-auto" t-on-click="this.remove">
+                            <i class="oi me-1" data-icon="close" aria-hidden="true"/>Remove
+                        </button>
+                    </div>
+                </t>
+                <div t-else="" class="small text-muted">
+                    <i class="oi me-1" data-icon="lock" aria-hidden="true"/>Read only
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

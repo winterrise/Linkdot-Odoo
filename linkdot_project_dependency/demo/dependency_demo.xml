@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Links of the demo project of linkdot_project_gantt -->
+    <record id="linkdot_project_gantt.demo_project_fundraising" model="project.project">
+        <field name="allow_task_dependencies" eval="True"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_1_2" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_1_1'))]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_1_3" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_1_2'))]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_1" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_1_3'))]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_3_2" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_2_3_1'))]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_2_3_3" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_2_3_2'))]"/>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_3_3" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_2_3_3'))]"/>
+    </record>
+    <!-- social media campaign starts with the newsletter: start-to-start -->
+    <!-- the type is set before the link so that the link is never applied as finish-to-start -->
+    <record id="demo_link_3_1_3_2" model="linkdot.task.dependency">
+        <field name="task_id" ref="linkdot_project_gantt.demo_task_3_2"/>
+        <field name="depends_on_id" ref="linkdot_project_gantt.demo_task_3_1"/>
+        <field name="link_type">ss</field>
+    </record>
+    <record id="linkdot_project_gantt.demo_task_3_2" model="project.task">
+        <field name="depend_on_ids" eval="[(4, ref('linkdot_project_gantt.demo_task_3_1'))]"/>
+    </record>
+</odoo>

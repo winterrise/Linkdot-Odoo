@@ -1,0 +1,84 @@
+// Dependency links of the Project Gantt chart
+.o_lgantt {
+    --lgantt-link: rgba(var(--#{$variable-prefix}body-color-rgb), 0.55);
+    --lgantt-link-violated: var(--#{$variable-prefix}danger);
+}
+
+.o_lgantt_link {
+    .o_lgantt_link_line {
+        fill: none;
+        stroke: var(--lgantt-link);
+        stroke-width: 1.25;
+    }
+    .o_lgantt_link_arrow {
+        fill: var(--lgantt-link);
+    }
+    .o_lgantt_link_hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 8;
+        pointer-events: stroke;
+        cursor: pointer;
+    }
+    &:hover {
+        .o_lgantt_link_line {
+            stroke: var(--#{$variable-prefix}primary);
+            stroke-width: 2;
+        }
+        .o_lgantt_link_arrow {
+            fill: var(--#{$variable-prefix}primary);
+        }
+    }
+    &.o_lgantt_link_violated {
+        .o_lgantt_link_line {
+            stroke: var(--lgantt-link-violated);
+            stroke-dasharray: 4 3;
+        }
+        .o_lgantt_link_arrow {
+            fill: var(--lgantt-link-violated);
+        }
+    }
+}
+
+.o_lgantt_connector {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--#{$variable-prefix}body-bg);
+    border: 2px solid var(--#{$variable-prefix}primary);
+    cursor: crosshair;
+    opacity: 0;
+    z-index: 3;
+    &.o_lgantt_connector_start {
+        left: -15px;
+    }
+    &.o_lgantt_connector_finish {
+        right: -15px;
+    }
+    .o_lgantt_bar:hover & {
+        opacity: 1;
+    }
+}
+
+.o_lgantt_bar.o_lgantt_bar_link_target {
+    outline: 2px dashed var(--#{$variable-prefix}primary);
+    outline-offset: 2px;
+}
+
+.o_lgantt_link_draft {
+    overflow: visible;
+    z-index: 4;
+    line {
+        stroke: var(--#{$variable-prefix}primary);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 3;
+    }
+}
+
+.o_lgantt_link_editor {
+    z-index: 1070;
+    max-width: none;
+}
