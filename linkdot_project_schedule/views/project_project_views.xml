@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_project_view_form_schedule" model="ir.ui.view">
+        <field name="name">project.project.form.linkdot.schedule</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <group name="group_tasks_managment" position="after">
+                <group name="group_schedule_management" string="Schedule Management" class="row o_settings_container my-0">
+                    <setting class="col-lg-12" id="gantt_setting" help="Plan the tasks on an interactive Gantt chart with a work breakdown structure">
+                        <field name="allow_gantt"/>
+                        <div class="mt-2" invisible="not allow_gantt">
+                            <div class="row">
+                                <label for="schedule_calendar_id" class="col-lg-5 o_light_label"/>
+                                <field name="schedule_calendar_id" class="col-lg-7" required="allow_gantt" options="{'no_create': True}"/>
+                            </div>
+                            <div class="row">
+                                <label for="schedule_duration_unit" class="col-lg-5 o_light_label"/>
+                                <field name="schedule_duration_unit" class="col-lg-7"/>
+                            </div>
+                            <div class="row">
+                                <label for="gantt_default_scale" class="col-lg-5 o_light_label"/>
+                                <field name="gantt_default_scale" class="col-lg-7"/>
+                            </div>
+                        </div>
+                    </setting>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
