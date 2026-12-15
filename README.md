@@ -12,3 +12,4 @@ Linkdot 的 Odoo 18 通用模組（不綁特定客戶；客戶特有的值放各
 | `sms_flydove` | Odoo 簡訊改走飛信資訊 Flydove（SmartDove）而非 Odoo IAP；說明見 [docs/sms_flydove.md](docs/sms_flydove.md) |
 | `mass_mailing_sms_flydove` | 簡訊行銷「測試」鈕也走 Flydove（auto_install 橋接） |
 | `linkdot_hr_104` | 從 104 企業大師 API 匯入部門、員工、主管（不帶身分證、生日、住址等敏感個資）；離職封存；可選擇自動建立使用者帳號（公司 Email，以 Google 登入）。設定在 設定 › 員工 › 104 企業大師 |
+| `linkdot_l10n_tw_terms` | 台灣用語：把 Odoo 正體中文的「稅務編號」改成「統編」、「短訊」改成「簡訊」（畫面與程式訊息都換；之後安裝的應用也會自動換）。用語清單在 `terms.py` |
