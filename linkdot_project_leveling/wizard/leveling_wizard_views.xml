@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="linkdot_gantt_leveling_wizard_form" model="ir.ui.view">
+        <field name="name">linkdot.gantt.leveling.wizard.form</field>
+        <field name="model">linkdot.gantt.leveling.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Level Resources">
+                <field name="state" invisible="1"/>
+                <field name="fingerprint" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="project_id"/>
+                        <field name="level_from"/>
+                    </group>
+                    <group>
+                        <field name="user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <div invisible="state != 'draft'" class="text-muted small">
+                    Moves the open tasks of the project later, so that their assignees are no longer overloaded
+                    (the load of every project, working time and time off count). Durations and task dependencies
+                    are kept; tasks are never moved earlier; critical tasks keep their place first. Tasks you cannot
+                    modify, done tasks and tasks starting before the date above do not move. Nothing is written
+                    before you apply the proposal.
+                </div>
+                <div invisible="state != 'computed'">
+                    <div class="alert alert-warning py-2" role="alert" invisible="not changed">
+                        The tasks changed since the proposal was computed: here is the new proposal.
+                    </div>
+                    <div class="alert alert-info py-2" role="status" invisible="move_count != 0">
+                        Nothing to move: no assignee is overloaded, or no task can be moved.
+                    </div>
+                    <div class="alert alert-success py-2" role="status" invisible="move_count == 0">
+                        <field name="move_count" class="fw-bold"/> tasks move.
+                        Overloaded days (person × day): <field name="overloads_before" class="fw-bold"/> →
+                        <field name="overloads_after" class="fw-bold"/>.
+                        Project finish: <field name="finish_before" class="fw-bold"/> →
+                        <field name="finish_after" class="fw-bold"/>.
+                    </div>
+                    <div class="alert alert-warning py-2" role="alert" invisible="unresolved_count == 0">
+                        <field name="unresolved_count" class="fw-bold"/> tasks are still overloaded:
+                        no free period was found within a year.
+                    </div>
+                    <field name="line_ids" readonly="1" nolabel="1" invisible="move_count == 0">
+                        <list decoration-warning="unresolved" limit="200">
+                            <field name="wbs"/>
+                            <field name="task_id"/>
+                            <field name="users"/>
+                            <field name="old_start"/>
+                            <field name="old_finish"/>
+                            <field name="new_start" class="fw-bold"/>
+                            <field name="new_finish" class="fw-bold"/>
+                            <field name="shift"/>
+                            <field name="reason"/>
+                            <field name="unresolved" optional="hide"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_compute" type="object" string="Compute the Proposal" class="btn-primary"
+                            invisible="state == 'computed' and move_count != 0" data-hotkey="c"/>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"
+                            invisible="state != 'computed' or move_count == 0" data-hotkey="q"/>
+                    <button name="action_compute" type="object" string="Compute Again" class="btn-secondary"
+                            invisible="state != 'computed' or move_count == 0"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="linkdot_gantt_leveling_wizard_action" model="ir.actions.act_window">
+        <field name="name">Level Resources</field>
+        <field name="res_model">linkdot.gantt.leveling.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

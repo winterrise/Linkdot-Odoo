@@ -1,0 +1,370 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkdot_project_leveling
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 23:50+0000\n"
+"PO-Revision-Date: 2026-12-15 23:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkdot_project_leveling
+#: model:ir.module.module,description:base.module_linkdot_project_leveling
+msgid ""
+"\n"
+"Resource leveling for the Project Gantt chart: proposes to move the open tasks\n"
+"of a project later so that their assignees are no longer overloaded (load of\n"
+"every project, working time and time off), keeping the durations and the task\n"
+"dependencies, critical tasks first. The moves are listed first and written only\n"
+"after confirmation.\n"
+msgstr ""
+"\n"
+"專案甘特圖的資源平衡：建議把專案中未完成的任務往後移，讓負責人不再超載\n"
+"（計入所有專案的負載、工作時間與請假），保留工期與任務相依，要徑任務優先。\n"
+"會先列出要移動的任務，確認後才寫入。\n"
+
+#. module: linkdot_project_leveling
+#. odoo-python
+#: code:addons/linkdot_project_leveling/wizard/leveling_wizard.py:0
+msgid "%s tasks moved."
+msgstr "已移動 %s 個任務。"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid ""
+".\n"
+"                        Project finish:"
+msgstr "。專案完成日："
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid "Apply"
+msgstr "套用"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__users
+msgid "Assignees"
+msgstr "負責人"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__changed
+msgid "Changed"
+msgstr "已變更"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid "Compute Again"
+msgstr "重新計算"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid "Compute the Proposal"
+msgstr "計算建議"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields.selection,name:linkdot_project_leveling.selection__linkdot_gantt_leveling_wizard__state__computed
+msgid "Computed"
+msgstr "已計算"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__create_uid
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__create_uid
+msgid "Created by"
+msgstr "建立者"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__create_date
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__create_date
+msgid "Created on"
+msgstr "建立於"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__display_name
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__display_name
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_project_task__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields.selection,name:linkdot_project_leveling.selection__linkdot_gantt_leveling_wizard__state__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: linkdot_project_leveling
+#. odoo-python
+#: code:addons/linkdot_project_leveling/models/project_task.py:0
+msgid "Enable the Gantt chart on the project \"%s\" to level its resources."
+msgstr "請先在專案「%s」啟用甘特圖，才能平衡資源。"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__fingerprint
+msgid "Fingerprint"
+msgstr "指紋"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__old_finish
+msgid "Finish"
+msgstr "完成"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__id
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__id
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_project_task__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__write_uid
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__write_date
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__write_date
+msgid "Last Updated on"
+msgstr "最後更新於"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,help:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__user_ids
+msgid "Leave empty to level every assignee of the project."
+msgstr "留空則平衡專案所有負責人。"
+
+#. module: linkdot_project_leveling
+#. odoo-python
+#: code:addons/linkdot_project_leveling/wizard/leveling_wizard.py:0
+#: model:ir.actions.act_window,name:linkdot_project_leveling.linkdot_gantt_leveling_wizard_action
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid "Level Resources"
+msgstr "平衡資源"
+
+#. module: linkdot_project_leveling
+#. odoo-python
+#: code:addons/linkdot_project_leveling/models/project_task.py:0
+msgid "Level at most %s tasks at once."
+msgstr "一次最多平衡 %s 個任務。"
+
+#. module: linkdot_project_leveling
+#. odoo-javascript
+#: code:addons/linkdot_project_leveling/static/src/xml/leveling.xml:0
+msgid "Level..."
+msgstr "平衡..."
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__level_from
+msgid "Move Tasks From"
+msgstr "從這天起移動任務"
+
+#. module: linkdot_project_leveling
+#. odoo-javascript
+#: code:addons/linkdot_project_leveling/static/src/xml/leveling.xml:0
+msgid ""
+"Move tasks later so that their assignees are no longer overloaded (preview "
+"first)"
+msgstr "把任務往後移，讓負責人不再超載（會先預覽）"
+
+#. module: linkdot_project_leveling
+#: model:ir.module.module,summary:base.module_linkdot_project_leveling
+msgid ""
+"Move tasks later to remove the overloads of their assignees, with a preview"
+msgstr "把任務往後移以消除負責人超載，並先預覽"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__shift
+msgid "Moved (working days)"
+msgstr "移動（工作天）"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__line_ids
+msgid "Moves"
+msgstr "移動"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid ""
+"Moves the open tasks of the project later, so that their assignees are no longer overloaded\n"
+"                    (the load of every project, working time and time off count). Durations and task dependencies\n"
+"                    are kept; tasks are never moved earlier; critical tasks keep their place first. Tasks you cannot\n"
+"                    modify, done tasks and tasks starting before the date above do not move. Nothing is written\n"
+"                    before you apply the proposal."
+msgstr ""
+"把專案中未完成的任務往後移，讓負責人不再超載（計入所有專案的負載、工作時間與請假）。工期與任務相依不變，任務只會往後移，要徑任務優先保留原位。你不能修改的任務、已完成的任務，以及開始日早於上面日期的任務不會移動。套用建議之前不會寫入任何資料。"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__new_finish
+msgid "New Finish"
+msgstr "新完成日"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__new_start
+msgid "New Start"
+msgstr "新開始日"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid "Nothing to move: no assignee is overloaded, or no task can be moved."
+msgstr "不需要移動：沒有負責人超載，或沒有可以移動的任務。"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__user_ids
+msgid "Only These People"
+msgstr "只平衡這些人"
+
+#. module: linkdot_project_leveling
+#. odoo-python
+#: code:addons/linkdot_project_leveling/models/project_task.py:0
+msgid "Only internal users can level resources."
+msgstr "只有內部使用者可以平衡資源。"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,help:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__level_from
+msgid "Only the tasks starting on or after this day may be moved."
+msgstr "只有在這天或之後開始的任務會被移動。"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields.selection,name:linkdot_project_leveling.selection__linkdot_gantt_leveling_line__reason__resource
+msgid "Overload"
+msgstr "超載"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__overloads_after
+msgid "Overloaded Days After"
+msgstr "平衡後超載人日"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__overloads_before
+msgid "Overloaded Days Before"
+msgstr "平衡前超載人日"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields.selection,name:linkdot_project_leveling.selection__linkdot_gantt_leveling_line__reason__dependency
+msgid "Predecessor moved"
+msgstr "前置任務移動"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__project_id
+msgid "Project"
+msgstr "專案"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__finish_after
+msgid "Project Finish After"
+msgstr "平衡後專案完成日"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__finish_before
+msgid "Project Finish Before"
+msgstr "平衡前專案完成日"
+
+#. module: linkdot_project_leveling
+#: model:ir.module.module,shortdesc:base.module_linkdot_project_leveling
+msgid "Project Gantt Resource Leveling"
+msgstr "專案甘特圖資源平衡"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__reason
+msgid "Reason"
+msgstr "原因"
+
+#. module: linkdot_project_leveling
+#: model:ir.model,name:linkdot_project_leveling.model_linkdot_gantt_leveling_wizard
+msgid "Resource Leveling"
+msgstr "資源平衡"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__old_start
+msgid "Start"
+msgstr "開始"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__state
+msgid "State"
+msgstr "狀態"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__unresolved
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__unresolved_count
+msgid "Still Overloaded"
+msgstr "仍超載"
+
+#. module: linkdot_project_leveling
+#: model:ir.model,name:linkdot_project_leveling.model_project_task
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__task_id
+msgid "Task"
+msgstr "任務"
+
+#. module: linkdot_project_leveling
+#: model:ir.model,name:linkdot_project_leveling.model_linkdot_gantt_leveling_line
+msgid "Task Moved by the Resource Leveling"
+msgstr "資源平衡移動的任務"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_wizard__move_count
+msgid "Tasks Moved"
+msgstr "移動的任務數"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid ""
+"The tasks changed since the proposal was computed: here is the new proposal."
+msgstr "計算建議後任務有變更：以下是新的建議。"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,help:linkdot_project_leveling.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"在新任務標題中，使用這些關鍵字進行設定：\n"
+"\n"
+"        30h：向任務分配 30 小時\n"
+"        #標籤名稱：為任務設定標籤\n"
+"        @用戶名稱：將任務指派給用戶\n"
+"        !：將任務設為中等優先級別\n"
+"        !!：將任務設為高優先級別\n"
+"        !!!：將任務設為緊急\n"
+"\n"
+"        記得使用正確格式及順序，例如：改進配置畫面 5h #特色功能 #v16 @志明 !"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__wbs
+msgid "WBS"
+msgstr "WBS"
+
+#. module: linkdot_project_leveling
+#: model:ir.model.fields,field_description:linkdot_project_leveling.field_linkdot_gantt_leveling_line__wizard_id
+msgid "Wizard"
+msgstr "精靈"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid ""
+"tasks are still overloaded:\n"
+"                        no free period was found within a year."
+msgstr "個任務仍超載：一年內找不到空檔。"
+
+#. module: linkdot_project_leveling
+#: model_terms:ir.ui.view,arch_db:linkdot_project_leveling.linkdot_gantt_leveling_wizard_form
+msgid ""
+"tasks move.\n"
+"                        Overloaded days (person × day):"
+msgstr "個任務會移動。超載人日（人 × 日）："
