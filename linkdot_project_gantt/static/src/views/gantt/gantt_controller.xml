@@ -15,6 +15,7 @@
                 <t t-set-slot="default">
                     <t t-component="this.props.Renderer"
                        model="this.model"
+                       version="this.model.version"
                        uiState="this.uiState"
                        archInfo="this.props.archInfo"
                        noContentHelp="this.props.info.noContentHelp"
