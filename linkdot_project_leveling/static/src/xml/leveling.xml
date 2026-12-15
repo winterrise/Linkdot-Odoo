@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-inherit="linkdot_project_resource.ResourcePanel" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('ms-auto')]" position="before">
+            <button t-if="this.props.onLevel" class="btn btn-sm btn-secondary o_lgantt_btn_level text-nowrap py-0"
+                    t-on-click="() => this.props.onLevel()"
+                    title="Move tasks later so that their assignees are no longer overloaded (preview first)">
+                Level...
+            </button>
+        </xpath>
+    </t>
+    <t t-inherit="linkdot_project_gantt.GanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//ResourcePanel" position="attributes">
+            <attribute name="onLevel">this.model.data and this.model.data.single_project_id ? () => this.onToolbarAction('levelResources') : false</attribute>
+        </xpath>
+    </t>
+</templates>
