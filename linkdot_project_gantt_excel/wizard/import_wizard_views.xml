@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="linkdot_gantt_excel_import_form" model="ir.ui.view">
+        <field name="name">linkdot.gantt.excel.import.form</field>
+        <field name="model">linkdot.gantt.excel.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Tasks from Excel">
+                <field name="state" invisible="1"/>
+                <group>
+                    <field name="project_id"/>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <div invisible="state != 'upload'" class="text-muted small">
+                    Use a file exported from the Gantt chart (Excel &gt; Export): rows with a task ID update that task,
+                    rows without an ID create a task. The WBS sets the structure. Tasks missing from the file are not
+                    changed nor deleted. The file is checked first; nothing is written while it has errors.
+                </div>
+                <div invisible="state != 'checked'">
+                    <div class="alert alert-danger py-2" role="alert" invisible="error_count == 0">
+                        <field name="error_count" class="fw-bold"/> problems: correct the file and check it again.
+                    </div>
+                    <div class="alert alert-success py-2" role="status" invisible="error_count != 0">
+                        Ready to import: <field name="create_count" class="fw-bold"/> new tasks,
+                        <field name="update_count" class="fw-bold"/> tasks updated.
+                    </div>
+                    <field name="line_ids" readonly="1" nolabel="1">
+                        <list decoration-danger="action == 'error'" decoration-success="action == 'create'" limit="200">
+                            <field name="row"/>
+                            <field name="wbs"/>
+                            <field name="name"/>
+                            <field name="action"/>
+                            <field name="message"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_check" type="object" string="Check the File" class="btn-primary"
+                            invisible="state == 'checked' and error_count == 0" data-hotkey="c"/>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"
+                            invisible="state != 'checked' or error_count != 0" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="linkdot_gantt_excel_import_action" model="ir.actions.act_window">
+        <field name="name">Import Tasks from Excel</field>
+        <field name="res_model">linkdot.gantt.excel.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
