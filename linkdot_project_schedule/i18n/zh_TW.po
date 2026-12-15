@@ -1,0 +1,490 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkdot_project_schedule
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 02:15+0000\n"
+"PO-Revision-Date: 2026-12-15 02:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkdot_project_schedule
+#: model:ir.module.module,description:base.module_linkdot_project_schedule
+msgid ""
+"\n"
+"Scheduling data for project tasks, used by the Project Gantt chart\n"
+"(linkdot_project_gantt) and usable on its own:\n"
+"\n"
+"* per project: enable the Gantt chart, working schedule, duration unit, default timeline scale;\n"
+"* per task: planned start / finish (distinct from the deadline), duration in working days,\n"
+"  physical completion (0-100 %, distinct from timesheets), WBS order and code;\n"
+"* summary tasks roll up their sub-tasks;\n"
+"* durations follow the project's working schedule (resource.calendar) and company time off.\n"
+msgstr ""
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "<span>working days</span>"
+msgstr "<span>工作天</span>"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/services/schedule_rules.py:0
+msgid "A scheduled task lasts at least one working day."
+msgstr "已排程的任務至少需要一個工作天。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "A task cannot be moved under itself or one of its sub-tasks."
+msgstr "任務不可移到自己或自己的子任務之下。"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_search_form_schedule
+msgid "Behind Schedule"
+msgstr "進度落後"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__physical_progress
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Completion (%)"
+msgstr "完成率（%）"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields.selection,name:linkdot_project_schedule.selection__project_project__gantt_default_scale__day
+msgid "Day"
+msgstr "日"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Deadline"
+msgstr "截止日期"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_project__gantt_default_scale
+msgid "Default Timeline Scale"
+msgstr "預設時間軸刻度"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_project__display_name
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__schedule_duration
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Duration"
+msgstr "工期"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_project__schedule_duration_unit
+msgid "Duration Unit"
+msgstr "工期單位"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__schedule_start
+msgid "First planned working day of the task."
+msgstr "任務預計開始的第一個工作天。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_project__allow_gantt
+msgid "Gantt Chart"
+msgstr "甘特圖"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_project__id
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Invalid assignees."
+msgstr "負責人無效。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Invalid schedule"
+msgstr "排程無效"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Invalid update request."
+msgstr "更新要求無效。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__schedule_finish
+msgid ""
+"Last planned working day of the task (inclusive). Unlike the deadline, this "
+"is the date the work is planned to end; moving the task in the Gantt chart "
+"never changes the deadline."
+msgstr "任務預計的最後一個工作天（含當天）。與截止日期不同，這是預計完成工作的日期；在甘特圖中移動任務不會變更截止日期。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields.selection,name:linkdot_project_schedule.selection__project_project__gantt_default_scale__month
+msgid "Month"
+msgstr "月"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Nothing to update."
+msgstr "沒有需要更新的內容。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__schedule_duration
+msgid ""
+"Number of working days between the planned start and the planned finish, "
+"both included, according to the working schedule of the project."
+msgstr "依專案的工作時間表，計算預計開始日到預計完成日之間（含首尾）的工作天數。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__wbs_sequence
+msgid ""
+"Order of the task among its siblings in the work breakdown structure. "
+"Independent from the kanban order."
+msgstr "任務在工作分解結構（WBS）同層中的順序，與看板排序無關。"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Parent Task"
+msgstr "上層任務"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__physical_progress
+msgid ""
+"Physical percentage of completion of the work, entered by the team (0 to "
+"100). It is independent from the time spent."
+msgstr "由團隊填寫的實際工作完成百分比（0 到 100），與已投入的工時無關。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_project__allow_gantt
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__project_allow_gantt
+msgid ""
+"Plan the tasks of this project in the Gantt chart. When disabled, the Gantt "
+"chart only shows the tasks and cannot change their schedule."
+msgstr "在甘特圖中規劃此專案的任務。停用時，甘特圖僅顯示任務，無法變更排程。"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.project_project_view_form_schedule
+msgid ""
+"Plan the tasks on an interactive Gantt chart with a work breakdown structure"
+msgstr "以互動式甘特圖與工作分解結構（WBS）規劃任務"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__schedule_finish
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Planned Finish"
+msgstr "預計完成日"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__schedule_start
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Planned Start"
+msgstr "預計開始日"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_search_form_schedule
+msgid "Planned This Month"
+msgstr "本月排程"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_search_form_schedule
+msgid "Planned This Week"
+msgstr "本週排程"
+
+#. module: linkdot_project_schedule
+#: model:ir.module.module,summary:base.module_linkdot_project_schedule
+msgid ""
+"Planned start, finish, working-day duration, completion and WBS for project "
+"tasks"
+msgstr "專案任務的預計開始日、完成日、工作天工期、完成率與 WBS"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Private tasks cannot be scheduled from the Gantt chart."
+msgstr "私人任務無法從甘特圖排程。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model,name:linkdot_project_schedule.model_project_project
+msgid "Project"
+msgstr "專案"
+
+#. module: linkdot_project_schedule
+#: model:ir.module.module,shortdesc:base.module_linkdot_project_schedule
+msgid "Project Scheduling"
+msgstr "專案排程"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__project_allow_gantt
+msgid "Project Uses Gantt"
+msgstr "專案使用甘特圖"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields.selection,name:linkdot_project_schedule.selection__project_project__gantt_default_scale__quarter
+msgid "Quarter"
+msgstr "季"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "Schedule"
+msgstr "排程"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.project_project_view_form_schedule
+msgid "Schedule Management"
+msgstr "排程管理"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_project__schedule_calendar_id
+msgid "Scheduling Calendar"
+msgstr "排程工作時間表"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Some tasks no longer exist. Please reload the chart."
+msgstr "部分任務已不存在，請重新載入甘特圖。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__summary_progress
+msgid "Summary Completion (%)"
+msgstr "摘要完成率（%）"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__summary_duration
+msgid "Summary Duration"
+msgstr "摘要工期"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__summary_finish
+msgid "Summary Finish"
+msgstr "摘要完成日"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__summary_start
+msgid "Summary Start"
+msgstr "摘要開始日"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__is_summary_task
+msgid "Summary Task"
+msgstr "摘要任務"
+
+#. module: linkdot_project_schedule
+#: model:ir.model,name:linkdot_project_schedule.model_project_task
+msgid "Task"
+msgstr "任務"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Task \"%s\": a scheduled task lasts at least one working day."
+msgstr "任務「%s」：已排程的任務至少需要一個工作天。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid ""
+"Task \"%s\": set both the planned start and the planned finish, or neither."
+msgstr "任務「%s」：預計開始日與預計完成日必須同時設定或同時留空。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Task \"%s\": the planned start cannot be after the planned finish."
+msgstr "任務「%s」：預計開始日不可晚於預計完成日。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Tasks can only be moved within the same project."
+msgstr "任務只能在同一個專案內移動。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "The Gantt chart is not enabled on the project \"%s\"."
+msgstr "專案「%s」未啟用甘特圖。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid ""
+"The Gantt chart is not enabled on the project \"%s\": its schedule cannot be"
+" changed from the Gantt chart."
+msgstr "專案「%s」未啟用甘特圖，無法從甘特圖變更排程。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+#: model:ir.model.constraint,message:linkdot_project_schedule.constraint_project_task_physical_progress_range
+msgid "The completion percentage must be between 0 and 100."
+msgstr "完成率必須介於 0 到 100 之間。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.constraint,message:linkdot_project_schedule.constraint_project_task_schedule_duration_positive
+msgid "The duration cannot be negative."
+msgstr "工期不可為負數。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/services/schedule_rules.py:0
+msgid "The duration must be a whole number of working days."
+msgstr "工期必須是整數工作天。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/services/schedule_rules.py:0
+msgid "The planned start cannot be after the planned finish."
+msgstr "預計開始日不可晚於預計完成日。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "The project no longer exists."
+msgstr "專案已不存在。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid ""
+"The schedule and completion of a summary task are computed from its sub-"
+"tasks and cannot be changed directly."
+msgstr "摘要任務的排程與完成率由子任務彙總計算，無法直接修改。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid ""
+"The task \"%s\" was modified by someone else in the meantime. The chart has "
+"been reloaded, please apply your change again."
+msgstr "任務「%s」已被其他人修改，甘特圖已重新載入，請再操作一次。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "The task cannot be moved further."
+msgstr "任務無法再移動。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_task__is_summary_task
+msgid ""
+"The task has sub-tasks in the same project: its schedule and completion are "
+"computed from them."
+msgstr "此任務在同一專案中有子任務，其排程與完成率由子任務彙總計算。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "The task name cannot be empty."
+msgstr "任務名稱不可空白。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/services/working_calendar.py:0
+msgid "The working schedule \"%(calendar)s\" has no working day around %(day)s."
+msgstr "工作時間表「%(calendar)s」在 %(day)s 附近沒有工作天。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "There is no task above at the same level to indent under."
+msgstr "上方沒有同一層的任務可以降階到其下。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "These fields cannot be changed from the Gantt chart: %s"
+msgstr "這些欄位無法從甘特圖修改：%s"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid ""
+"This is a summary task: its dates, duration and completion are computed from"
+" its sub-tasks."
+msgstr "這是摘要任務：日期、工期與完成率由子任務彙總計算。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "This task cannot be moved."
+msgstr "此任務無法移動。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "This task is already at the top level."
+msgstr "此任務已在最上層。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_project__schedule_duration_unit
+msgid "Unit of the task durations. Version 1 schedules whole working days."
+msgstr "任務工期的單位。第 1 版以整數工作天排程。"
+
+#. module: linkdot_project_schedule
+#. odoo-python
+#: code:addons/linkdot_project_schedule/models/project_task.py:0
+msgid "Unknown move."
+msgstr "未知的移動方式。"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_search_form_schedule
+msgid "Unscheduled"
+msgstr "未排程"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__summary_unscheduled_count
+msgid "Unscheduled Sub-tasks"
+msgstr "未排程子任務"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__wbs_code
+msgid "WBS"
+msgstr "WBS"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,field_description:linkdot_project_schedule.field_project_task__wbs_sequence
+msgid "WBS Sequence"
+msgstr "WBS 順序"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields.selection,name:linkdot_project_schedule.selection__project_project__gantt_default_scale__week
+msgid "Week"
+msgstr "週"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields.selection,name:linkdot_project_schedule.selection__project_project__schedule_duration_unit__day
+msgid "Working Days"
+msgstr "工作天"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields,help:linkdot_project_schedule.field_project_project__schedule_calendar_id
+msgid ""
+"Working schedule used to compute task durations. Days without working hours "
+"and company-wide time off are non-working days. Defaults to the company "
+"schedule."
+msgstr "用來計算任務工期的工作時間表。沒有工作時數的日子與全公司休假日視為非工作日。預設為公司的工作時間表。"
+
+#. module: linkdot_project_schedule
+#: model:ir.model.fields.selection,name:linkdot_project_schedule.selection__project_project__gantt_default_scale__year
+msgid "Year"
+msgstr "年"
+
+#. module: linkdot_project_schedule
+#: model_terms:ir.ui.view,arch_db:linkdot_project_schedule.view_task_form_schedule
+msgid "sub-task(s) are not scheduled yet."
+msgstr "個子任務尚未排程。"
+

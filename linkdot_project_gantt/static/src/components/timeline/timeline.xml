@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_gantt.Timeline">
+        <div class="o_lgantt_timeline d-flex flex-column h-100">
+            <!-- two-level date header, follows the horizontal scroll of the body -->
+            <div class="o_lgantt_tl_header flex-shrink-0 position-relative overflow-hidden"
+                 t-att-style="'height:' + this.props.headerHeight + 'px'">
+                <div class="o_lgantt_tl_header_inner position-absolute top-0 start-0 h-100"
+                     t-att-style="'width:' + this.props.scale.width + 'px; transform: translateX(' + (-this.props.scrollLeft) + 'px)'">
+                    <t t-foreach="this.topCells" t-as="cell" t-key="'t' + cell.start">
+                        <div class="o_lgantt_tl_hcell o_lgantt_tl_hcell_top position-absolute text-truncate px-2"
+                             t-att-style="'left:' + cell.x + 'px; width:' + cell.width + 'px'" t-out="cell.label"/>
+                    </t>
+                    <t t-foreach="this.bottomCells" t-as="cell" t-key="'b' + cell.start">
+                        <div class="o_lgantt_tl_hcell o_lgantt_tl_hcell_bottom position-absolute text-truncate text-center"
+                             t-att-class="{ o_lgantt_tl_hcell_nonworking: this.props.scale.name === 'day' and !this.props.model.workingDays.isWorking(cell.start),
+                                            o_lgantt_tl_hcell_today: this.props.scale.name === 'day' and cell.start === this.props.model.today }"
+                             t-att-style="'left:' + cell.x + 'px; width:' + cell.width + 'px'" t-out="cell.label"/>
+                    </t>
+                    <div t-if="this.todayX !== null" class="o_lgantt_today_marker position-absolute" t-att-style="'left:' + this.todayX + 'px'"/>
+                </div>
+            </div>
+            <!-- body: the only scroll container of the chart -->
+            <div class="o_lgantt_tl_body flex-grow-1 position-relative" t-ref="this.bodyRef" t-on-scroll="this.onScroll">
+                <div class="o_lgantt_tl_canvas position-relative"
+                     t-att-style="'width:' + this.props.scale.width + 'px; height:' + this.canvasHeight + 'px'">
+                    <!-- background: non-working days and grid lines (visible area only) -->
+                    <t t-foreach="this.nonWorkingRanges" t-as="range" t-key="range.key">
+                        <div class="o_lgantt_nonworking position-absolute top-0 h-100" t-att-style="'left:' + range.x + 'px; width:' + range.width + 'px'"/>
+                    </t>
+                    <t t-foreach="this.bottomCells" t-as="cell" t-key="'g' + cell.start">
+                        <div class="o_lgantt_gridline position-absolute top-0 h-100" t-att-style="'left:' + cell.x + 'px'"/>
+                    </t>
+                    <!-- rows -->
+                    <t t-foreach="this.props.rows" t-as="item" t-key="item.row.key">
+                        <t t-set="row" t-value="item.row"/>
+                        <t t-set="top" t-value="item.index * this.props.rowHeight"/>
+                        <div class="o_lgantt_tl_row position-absolute start-0 w-100"
+                             t-att-class="{ o_lgantt_row_selected: row.type === 'task' and row.id === this.props.selectedId,
+                                            o_lgantt_row_group: row.type === 'group',
+                                            o_lgantt_row_creatable: this.canCreateRange(row) }"
+                             t-att-title="this.canCreateRange(row) ? this.props.createHint : undefined"
+                             t-att-style="'top:' + top + 'px; height:' + this.props.rowHeight + 'px'"
+                             t-on-pointerdown="(ev) => this.onRowPointerDown(ev, row)"/>
+                        <t t-if="row.type === 'task'">
+                            <t t-set="geometry" t-value="this.geometry(row)"/>
+                            <t t-if="geometry" t-call="linkdot_project_gantt.TaskBar"/>
+                        </t>
+                        <t t-elif="row.type === 'milestone'" t-call="linkdot_project_gantt.MilestoneMarker"/>
+                    </t>
+                    <!-- SVG overlay: today line (and room for dependency links in a later version) -->
+                    <svg class="o_lgantt_overlay position-absolute top-0 pe-none"
+                         t-att-style="'left:' + this.visibleLeft + 'px'"
+                         t-att-width="this.visibleRight - this.visibleLeft" t-att-height="this.canvasHeight">
+                        <line t-if="this.todayX !== null" class="o_lgantt_today_line"
+                              t-att-x1="this.todayX - this.visibleLeft" t-att-x2="this.todayX - this.visibleLeft"
+                              y1="0" t-att-y2="this.canvasHeight"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

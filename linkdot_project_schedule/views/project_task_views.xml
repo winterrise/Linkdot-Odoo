@@ -62,11 +62,12 @@
         </field>
     </record>
 
-    <!-- Search: schedule filters (available in every task view, including the Gantt chart) -->
+    <!-- Search: schedule filters on the task search view (not on the shared base view, which
+         the Tasks Analysis report also inherits and whose model has no schedule fields) -->
     <record id="view_task_search_form_schedule" model="ir.ui.view">
         <field name="name">project.task.search.linkdot.schedule</field>
         <field name="model">project.task</field>
-        <field name="inherit_id" ref="project.view_task_search_form_base"/>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
         <field name="arch" type="xml">
             <filter name="closed_tasks" position="after">
                 <separator/>

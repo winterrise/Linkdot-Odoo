@@ -1,0 +1,435 @@
+// Linkdot Project Gantt — uses the Bootstrap/Odoo CSS variables so that the
+// light and the dark themes both work without a separate stylesheet.
+
+.o_linkdot_gantt_view {
+    .o_content {
+        overflow: hidden;
+    }
+}
+
+.o_lgantt {
+    --lgantt-bar: #4a86e8;
+    --lgantt-bar-fill: #1f5fc9;
+    --lgantt-done: #34a853;
+    --lgantt-done-fill: #1e7e34;
+    --lgantt-late: #e8584a;
+    --lgantt-late-fill: #b3261e;
+    --lgantt-summary: #3c4048;
+    --lgantt-milestone: #6f42c1;
+    --lgantt-grid: var(--bs-border-color);
+    --lgantt-row-border: rgba(var(--bs-body-color-rgb), 0.06);
+    --lgantt-selected: rgba(var(--bs-primary-rgb), 0.12);
+    --lgantt-nonworking: rgba(var(--bs-body-color-rgb), 0.045);
+    --lgantt-header-bg: var(--bs-tertiary-bg, var(--bs-body-bg));
+    background: var(--bs-body-bg);
+    font-size: 0.875rem;
+    user-select: none;
+
+    &.o_lgantt_fullscreen {
+        padding: 0;
+    }
+    &.o_lgantt_dragging,
+    &.o_lgantt_dragging * {
+        cursor: grabbing !important;
+    }
+}
+
+.o_lgantt_toolbar {
+    background: var(--lgantt-header-bg);
+    .btn-group .btn {
+        white-space: nowrap;
+    }
+}
+
+// ---------------------------------------------------------------- panes
+.o_lgantt_left {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    border-right: 1px solid var(--lgantt-grid);
+}
+
+.o_lgantt_splitter {
+    width: 5px;
+    cursor: col-resize;
+    background: var(--lgantt-header-bg);
+    border-right: 1px solid var(--lgantt-grid);
+    &:hover {
+        background: rgba(var(--bs-primary-rgb), 0.35);
+    }
+}
+
+// ---------------------------------------------------------------- table
+.o_lgantt_grid_header,
+.o_lgantt_tl_header {
+    background: var(--lgantt-header-bg);
+    border-bottom: 1px solid var(--lgantt-grid);
+    font-weight: 500;
+    color: var(--bs-secondary-color, var(--bs-body-color));
+}
+
+.o_lgantt_grid_hcell {
+    border-right: 1px solid var(--lgantt-row-border);
+    font-size: 0.8125rem;
+}
+
+.o_lgantt_col_resizer {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 1;
+    &:hover {
+        background: rgba(var(--bs-primary-rgb), 0.35);
+    }
+}
+
+.o_lgantt_grid_body {
+    outline: none;
+    &.o_lgantt_row_dragging {
+        cursor: grabbing;
+    }
+}
+
+.o_lgantt_grid_row,
+.o_lgantt_tl_row {
+    border-bottom: 1px solid var(--lgantt-row-border);
+}
+
+.o_lgantt_grid_row {
+    left: 0;
+    min-width: 100%;
+    &.o_lgantt_row_selected {
+        background: var(--lgantt-selected);
+    }
+    &.o_lgantt_row_summary .o_lgantt_task_name {
+        font-weight: 600;
+    }
+    &.o_lgantt_row_context .o_lgantt_task_name {
+        font-style: italic;
+        opacity: 0.6;
+    }
+    &.o_lgantt_row_closed .o_lgantt_task_name {
+        text-decoration: line-through;
+        opacity: 0.75;
+    }
+    &.o_lgantt_row_drop_before {
+        box-shadow: inset 0 2px 0 var(--bs-primary);
+    }
+    &.o_lgantt_row_drop_after {
+        box-shadow: inset 0 -2px 0 var(--bs-primary);
+    }
+}
+
+.o_lgantt_row_group {
+    background: rgba(var(--bs-body-color-rgb), 0.04);
+}
+
+.o_lgantt_cell {
+    height: 100%;
+    flex-shrink: 0;
+    border-right: 1px solid var(--lgantt-row-border);
+    overflow: hidden;
+    &.o_lgantt_col_name {
+        padding: 0 0.25rem;
+    }
+    &.o_lgantt_cell_editable {
+        cursor: text;
+    }
+    &.o_lgantt_cell_editing {
+        overflow: visible;
+        z-index: 2;
+    }
+}
+
+.o_lgantt_editor {
+    height: calc(100% - 4px);
+    margin: 2px;
+    padding: 0 0.35rem;
+    border-radius: 2px;
+    min-width: 0;
+}
+
+.o_lgantt_users_editor {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    z-index: 1060;
+    .o_lgantt_users_list {
+        max-height: 220px;
+        overflow-y: auto;
+    }
+}
+
+.o_lgantt_toggle {
+    width: 18px;
+    line-height: 1;
+    color: var(--bs-body-color);
+}
+.o_lgantt_toggle_spacer {
+    display: inline-block;
+    width: 18px;
+}
+
+.o_lgantt_grip {
+    cursor: grab;
+    color: var(--bs-secondary-color, #999);
+    opacity: 0;
+    letter-spacing: -2px;
+    .o_lgantt_grid_row:hover & {
+        opacity: 1;
+    }
+}
+
+// ---------------------------------------------------------------- timeline
+.o_lgantt_tl_body {
+    overflow: scroll;
+}
+
+.o_lgantt_tl_hcell {
+    height: 50%;
+    line-height: 25px;
+    border-right: 1px solid var(--lgantt-row-border);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+.o_lgantt_tl_hcell_top {
+    top: 0;
+    border-bottom: 1px solid var(--lgantt-row-border);
+    font-weight: 600;
+}
+.o_lgantt_tl_hcell_bottom {
+    top: 50%;
+}
+.o_lgantt_tl_hcell_nonworking {
+    background: var(--lgantt-nonworking);
+}
+.o_lgantt_tl_hcell_today {
+    color: var(--bs-danger);
+    font-weight: 700;
+}
+
+.o_lgantt_today_marker {
+    bottom: 0;
+    width: 0;
+    height: 0;
+    margin-left: -5px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 6px solid var(--bs-danger);
+}
+
+.o_lgantt_nonworking {
+    background: var(--lgantt-nonworking);
+}
+
+.o_lgantt_gridline {
+    width: 0;
+    border-left: 1px solid var(--lgantt-row-border);
+}
+
+.o_lgantt_tl_row {
+    &.o_lgantt_row_selected {
+        background: var(--lgantt-selected);
+    }
+    &.o_lgantt_row_group {
+        background: rgba(var(--bs-body-color-rgb), 0.04);
+    }
+    &.o_lgantt_row_creatable {
+        cursor: crosshair;
+        &:hover {
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 6px,
+                rgba(var(--bs-primary-rgb), 0.06) 6px,
+                rgba(var(--bs-primary-rgb), 0.06) 12px
+            );
+        }
+    }
+}
+
+.o_lgantt_overlay {
+    overflow: visible;
+    .o_lgantt_today_line {
+        stroke: var(--bs-danger);
+        stroke-width: 2;
+        opacity: 0.8;
+    }
+}
+
+// ---------------------------------------------------------------- bars
+.o_lgantt_bar {
+    height: 20px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--lgantt-bar) 45%, transparent);
+    border: 1px solid var(--lgantt-bar);
+    cursor: grab;
+    overflow: visible;
+    z-index: 1;
+    .o_lgantt_bar_progress {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--lgantt-bar-fill);
+        border-radius: 2px 0 0 2px;
+        pointer-events: none;
+    }
+    .o_lgantt_bar_text {
+        position: absolute;
+        inset: 0;
+        padding: 0 6px;
+        font-size: 0.6875rem;
+        line-height: 18px;
+        color: #fff;
+        text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    &.o_lgantt_bar_narrow .o_lgantt_bar_text {
+        display: none;
+    }
+    &.o_lgantt_bar_done {
+        background: color-mix(in srgb, var(--lgantt-done) 45%, transparent);
+        border-color: var(--lgantt-done);
+        .o_lgantt_bar_progress {
+            background: var(--lgantt-done-fill);
+        }
+    }
+    &.o_lgantt_bar_overdue {
+        background: color-mix(in srgb, var(--lgantt-late) 40%, transparent);
+        border: 1px dashed var(--lgantt-late-fill);
+        .o_lgantt_bar_progress {
+            background: var(--lgantt-late-fill);
+        }
+    }
+    &.o_lgantt_bar_summary {
+        height: 10px;
+        margin-top: 4px;
+        border-radius: 0;
+        background: var(--lgantt-summary);
+        border-color: var(--lgantt-summary);
+        cursor: pointer;
+        .o_lgantt_bar_progress {
+            background: color-mix(in srgb, var(--lgantt-summary) 60%, var(--lgantt-done));
+            border-radius: 0;
+        }
+        .o_lgantt_bar_text {
+            display: none;
+        }
+        // bracket ends
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            border-top: 6px solid var(--lgantt-summary);
+        }
+        &::before {
+            left: -1px;
+            border-right: 6px solid transparent;
+        }
+        &::after {
+            right: -1px;
+            border-left: 6px solid transparent;
+        }
+    }
+    &.o_lgantt_bar_readonly {
+        cursor: default;
+    }
+    &.o_lgantt_bar_context {
+        opacity: 0.55;
+    }
+    &.o_lgantt_bar_selected {
+        outline: 2px solid var(--bs-primary);
+        outline-offset: 1px;
+    }
+    &.o_lgantt_bar_previewing {
+        opacity: 0.85;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        z-index: 3;
+    }
+}
+
+.o_lgantt_handle {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    width: 7px;
+    cursor: ew-resize;
+    z-index: 2;
+    &.o_lgantt_handle_start {
+        left: -4px;
+    }
+    &.o_lgantt_handle_finish {
+        right: -4px;
+    }
+    .o_lgantt_bar:hover &::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 2px;
+        width: 3px;
+        border-radius: 2px;
+        background: var(--bs-body-bg);
+        border: 1px solid var(--lgantt-bar-fill);
+    }
+}
+
+.o_lgantt_handle_progress {
+    position: absolute;
+    bottom: -7px;
+    width: 0;
+    height: 0;
+    margin-left: -5px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 7px solid var(--lgantt-bar-fill);
+    cursor: ew-resize;
+    opacity: 0;
+    z-index: 2;
+    .o_lgantt_bar:hover &,
+    .o_lgantt_bar_previewing & {
+        opacity: 1;
+    }
+}
+
+.o_lgantt_bar_label {
+    line-height: 32px;
+    font-size: 0.75rem;
+    max-width: 320px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+// ---------------------------------------------------------------- milestones
+.o_lgantt_milestone {
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    transform: rotate(45deg);
+    background: var(--lgantt-milestone);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    &.o_lgantt_milestone_reached {
+        background: var(--lgantt-done);
+    }
+    &.o_lgantt_milestone_late {
+        background: var(--lgantt-late);
+    }
+}
+
+// ---------------------------------------------------------------- tooltip
+.o_lgantt_tooltip {
+    max-width: 300px;
+    z-index: 1080;
+    font-size: 0.8125rem;
+    .o_lgantt_tooltip_table th,
+    .o_lgantt_tooltip_table td {
+        padding: 1px 0;
+        vertical-align: top;
+    }
+}

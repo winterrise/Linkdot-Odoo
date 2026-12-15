@@ -1,0 +1,569 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkdot_project_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 02:15+0000\n"
+"PO-Revision-Date: 2026-12-15 02:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkdot_project_gantt
+#: model:ir.module.module,description:base.module_linkdot_project_gantt
+msgid ""
+"\n"
+"Interactive Gantt chart for Odoo Community projects, inspired by Microsoft Project:\n"
+"\n"
+"* task table (WBS, name, duration, dates, completion, assignees) with inline editing;\n"
+"* timeline with day / week / month / quarter / year zoom, working calendar shading,\n"
+"  today line, milestones and summary bars;\n"
+"* drag to move, resize, change the completion or schedule a task;\n"
+"* indent / outdent / reorder / expand / collapse;\n"
+"* native search, filters, access rights and task form.\n"
+"\n"
+"It does not use nor require the Enterprise Gantt view.\n"
+msgstr ""
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "% Complete"
+msgstr "完成率"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "(late)"
+msgstr "（逾期）"
+
+#. module: linkdot_project_gantt
+#. odoo-python
+#: code:addons/linkdot_project_gantt/models/ir_ui_view.py:0
+msgid "A Gantt view cannot have child elements, got <%s>."
+msgstr "甘特圖檢視不可包含子元素，收到 <%s>。"
+
+#. module: linkdot_project_gantt
+#: model:ir.model,name:linkdot_project_gantt.model_ir_actions_act_window_view
+msgid "Action Window View"
+msgstr "動作窗檢視"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Assignees"
+msgstr "負責人"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+#: code:addons/linkdot_project_gantt/static/src/components/timeline/timeline.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Behind schedule"
+msgstr "進度落後"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "Cancel"
+msgstr "取消"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Collapse"
+msgstr "收合"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Collapse all"
+msgstr "全部收合"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Columns"
+msgstr "欄位"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.xml:0
+msgid "Completion"
+msgstr "完成率"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Computed from the sub-tasks"
+msgstr "由子任務彙總計算"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/utils/timeline_scale.js:0
+msgid "Day"
+msgstr "日"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Deadline"
+msgstr "截止日期"
+
+#. module: linkdot_project_gantt
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_ir_actions_act_window_view__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_project_project__display_name
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_project_task__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+#: code:addons/linkdot_project_gantt/static/src/components/timeline/timeline.js:0
+msgid "Done"
+msgstr "已完成"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.js:0
+msgid "Drag here to schedule this task"
+msgstr "在此拖曳以排定此任務日期"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_bar/task_bar.xml:0
+msgid "Drag to change the completion"
+msgstr "拖曳以調整完成率"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_bar/task_bar.xml:0
+msgid "Drag to change the finish"
+msgstr "拖曳以調整完成日"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_bar/task_bar.xml:0
+msgid "Drag to change the start"
+msgstr "拖曳以調整開始日"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "Drag to reorder"
+msgstr "拖曳以調整順序"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.xml:0
+msgid "Drag to resize"
+msgstr "拖曳以調整寬度"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Duration"
+msgstr "工期"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Duration (days)"
+msgstr "工期（天）"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Expand"
+msgstr "展開"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Expand all"
+msgstr "全部展開"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Finish"
+msgstr "完成"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Full screen"
+msgstr "全螢幕"
+
+#. module: linkdot_project_gantt
+#: model_terms:ir.ui.view,arch_db:linkdot_project_gantt.project_task_view_linkdot_gantt
+msgid "Gantt"
+msgstr "甘特圖"
+
+#. module: linkdot_project_gantt
+#: model:ir.model.fields.selection,name:linkdot_project_gantt.selection__ir_actions_act_window_view__view_mode__linkdot_gantt
+#: model:ir.model.fields.selection,name:linkdot_project_gantt.selection__ir_ui_view__type__linkdot_gantt
+msgid "Gantt (Linkdot)"
+msgstr "甘特圖（Linkdot）"
+
+#. module: linkdot_project_gantt
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_ir_actions_act_window_view__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_project_project__id
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_project_task__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Indent"
+msgstr "降階"
+
+#. module: linkdot_project_gantt
+#: model:ir.module.module,summary:base.module_linkdot_project_gantt
+msgid "Interactive Gantt chart with WBS for project tasks (Community)"
+msgstr "專案任務的互動式甘特圖與 WBS（社群版）"
+
+#. module: linkdot_project_gantt
+#. odoo-python
+#: code:addons/linkdot_project_gantt/models/ir_ui_view.py:0
+msgid ""
+"Invalid attributes (%(invalid)s) in Gantt view. Attributes must be in "
+"(%(valid)s)."
+msgstr "甘特圖檢視含無效屬性（%(invalid)s），屬性必須為（%(valid)s）之一。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Invalid date."
+msgstr "日期無效。"
+
+#. module: linkdot_project_gantt
+#. odoo-python
+#: code:addons/linkdot_project_gantt/models/ir_ui_view.py:0
+msgid "Invalid default_scale \"%s\" in Gantt view."
+msgstr "甘特圖檢視的 default_scale「%s」無效。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Milestone"
+msgstr "里程碑"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/utils/timeline_scale.js:0
+msgid "Month"
+msgstr "月"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Move down"
+msgstr "下移"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Move up"
+msgstr "上移"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.js:0
+msgid "New Task"
+msgstr "新任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.xml:0
+msgid "New schedule"
+msgstr "新排程"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "New sub-task of the selected task"
+msgstr "在選取的任務下新增子任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "New task at the same level (after the selected task)"
+msgstr "在同一層新增任務（位於選取任務之後）"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "No"
+msgstr "否"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.xml:0
+msgid "Only the first"
+msgstr "僅顯示前"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Outdent"
+msgstr "升階"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Planned Finish"
+msgstr "預計完成日"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Planned Start"
+msgstr "預計開始日"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Priority"
+msgstr "優先順序"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_model.js:0
+msgid "Private tasks"
+msgstr "私人任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+#: model:ir.model,name:linkdot_project_gantt.model_project_project
+msgid "Project"
+msgstr "專案"
+
+#. module: linkdot_project_gantt
+#: model:ir.module.module,shortdesc:base.module_linkdot_project_gantt
+msgid "Project Gantt"
+msgstr "專案甘特圖"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/utils/timeline_scale.js:0
+msgid "Quarter"
+msgstr "季"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Reached"
+msgstr "已達成"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "Read only"
+msgstr "唯讀"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "Save"
+msgstr "儲存"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Scroll to today"
+msgstr "捲動至今天"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "Search users..."
+msgstr "搜尋使用者…"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Show task names and assignees next to the bars"
+msgstr "在橫條旁顯示任務名稱與負責人"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Stage"
+msgstr "階段"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Start"
+msgstr "開始"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Sub-task"
+msgstr "子任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/timeline/timeline.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Summary task"
+msgstr "摘要任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Tags"
+msgstr "標籤"
+
+#. module: linkdot_project_gantt
+#: model:ir.model,name:linkdot_project_gantt.model_project_task
+msgid "Task"
+msgstr "任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "Task Name"
+msgstr "任務名稱"
+
+#. module: linkdot_project_gantt
+#: model:project.project,label_tasks:linkdot_project_gantt.demo_project_fundraising
+msgid "Tasks"
+msgstr "任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.js:0
+msgid "Tasks can only be moved within the same project."
+msgstr "任務只能在同一個專案內移動。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.xml:0
+msgid "The Gantt chart is not enabled on this project: read only"
+msgstr "此專案未啟用甘特圖：唯讀"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.xml:0
+msgid ""
+"The Gantt chart is not enabled on this project: the schedule is shown read-only.\n"
+"                A project manager can enable it in the project settings (Schedule Management)."
+msgstr "此專案未啟用甘特圖，排程僅供檢視。專案經理可在專案設定的「排程管理」中啟用。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_model.js:0
+msgid "The change was not saved"
+msgstr "變更未儲存"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "The completion percentage must be between 0 and 100."
+msgstr "完成率必須介於 0 到 100 之間。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "The duration must be a whole number of working days (1 or more)."
+msgstr "工期必須是整數工作天（至少 1 天）。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+msgid "The task name cannot be empty."
+msgstr "任務名稱不可空白。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_model.js:0
+msgid "The task was not moved"
+msgstr "任務未移動"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Today"
+msgstr "今天"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Unscheduled sub-tasks"
+msgstr "未排程的子任務"
+
+#. module: linkdot_project_gantt
+#: model:ir.model,name:linkdot_project_gantt.model_ir_ui_view
+msgid "View"
+msgstr "檢視"
+
+#. module: linkdot_project_gantt
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_ir_actions_act_window_view__view_mode
+#: model:ir.model.fields,field_description:linkdot_project_gantt.field_ir_ui_view__type
+msgid "View Type"
+msgstr "檢視類型"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/task_grid/task_grid.js:0
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "WBS"
+msgstr "WBS"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/utils/timeline_scale.js:0
+msgid "Week"
+msgstr "週"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/utils/timeline_scale.js:0
+msgid "Year"
+msgstr "年"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "Yes"
+msgstr "是"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/toolbar/gantt_toolbar.xml:0
+msgid "Zoom to fit all tasks"
+msgstr "縮放以顯示全部任務"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/views/gantt/gantt_renderer.xml:0
+msgid "tasks are shown. Refine the search to see the others."
+msgstr "筆任務，請縮小搜尋範圍以查看其他任務。"
+
+#. module: linkdot_project_gantt
+#. odoo-javascript
+#: code:addons/linkdot_project_gantt/static/src/components/tooltip/gantt_tooltip.js:0
+msgid "working days"
+msgstr "工作天"
+

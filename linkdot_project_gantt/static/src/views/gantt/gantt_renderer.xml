@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_gantt.GanttRenderer">
+        <div class="o_lgantt o_renderer d-flex flex-column w-100 h-100" t-ref="this.rootRef"
+             t-att-class="{ o_lgantt_fullscreen: this.state.fullscreen, o_lgantt_dragging: this.state.preview and !this.state.preview.pending }">
+            <GanttToolbar scale="this.state.scale"
+                          can="this.can"
+                          columns="this.allColumns"
+                          showLabels="this.state.showLabels"
+                          fullscreen="this.state.fullscreen"
+                          onAction.bind="this.onToolbarAction"
+                          onScale.bind="this.onScale"
+                          onToggleColumn.bind="this.onToggleColumn"/>
+            <div t-if="this.readonlyProject" class="alert alert-warning rounded-0 border-start-0 border-end-0 mb-0 py-1 px-3 small" role="status">
+                <i class="oi me-1" data-icon="lock" aria-hidden="true"/>
+                The Gantt chart is not enabled on this project: the schedule is shown read-only.
+                A project manager can enable it in the project settings (Schedule Management).
+            </div>
+            <div t-if="this.model.data and this.model.data.truncated" class="alert alert-info rounded-0 mb-0 py-1 px-3 small" role="status">
+                Only the first <t t-out="this.model.data.limit"/> tasks are shown. Refine the search to see the others.
+            </div>
+            <t t-if="this.model.isEmpty">
+                <ActionHelper noContentHelp="this.props.noContentHelp"/>
+            </t>
+            <div t-else="" class="o_lgantt_panes d-flex flex-grow-1 position-relative overflow-hidden">
+                <div class="o_lgantt_left flex-shrink-0 h-100" t-ref="this.leftRef" t-att-style="'width:' + this.state.leftWidth + 'px'">
+                    <TaskGrid model="this.model"
+                              rows="this.windowRows"
+                              allRows="this.rows"
+                              columns="this.columns"
+                              rowHeight="this.rowHeight"
+                              headerHeight="this.headerHeight"
+                              totalHeight="this.totalHeight"
+                              scrollTop="this.state.scrollTop"
+                              selectedId="this.state.selectedId"
+                              preview="this.state.preview"
+                              editRequest="this.state.editRequest"
+                              onSelect.bind="this.onSelect"
+                              onOpen.bind="this.onOpen"
+                              onToggle.bind="this.onToggle"
+                              onCommit.bind="this.onCommit"
+                              onWheel.bind="this.onGridWheel"
+                              onColumnResize.bind="this.onColumnResize"
+                              onRowDrop.bind="this.onRowDrop"
+                              onEditingChange.bind="this.onEditingChange"/>
+                </div>
+                <div class="o_lgantt_splitter flex-shrink-0" role="separator" aria-orientation="vertical" title="Drag to resize"
+                     t-on-pointerdown="this.onSplitterPointerDown"/>
+                <div class="o_lgantt_right flex-grow-1 h-100 overflow-hidden">
+                    <Timeline model="this.model"
+                              scale="this.timelineScale"
+                              rows="this.windowRows"
+                              rowHeight="this.rowHeight"
+                              headerHeight="this.headerHeight"
+                              totalHeight="this.totalHeight"
+                              scrollLeft="this.state.scrollLeft"
+                              viewportWidth="this.state.viewportWidth"
+                              selectedId="this.state.selectedId"
+                              preview="this.state.preview"
+                              showLabels="this.state.showLabels"
+                              createHint="this.createHint"
+                              registerScroller.bind="this.registerScroller"
+                              onScroll.bind="this.onTimelineScroll"
+                              onSelect.bind="this.onSelect"
+                              onOpen.bind="this.onOpen"
+                              onCommit.bind="this.onCommit"
+                              onPreview.bind="this.onPreview"
+                              onHover.bind="this.onHover"/>
+                </div>
+            </div>
+            <GanttTooltip t-if="this.tooltip" row="this.tooltip.row" x="this.tooltip.x" y="this.tooltip.y"
+                          values="this.tooltip.values" mode="this.tooltip.mode"/>
+        </div>
+    </t>
+</templates>

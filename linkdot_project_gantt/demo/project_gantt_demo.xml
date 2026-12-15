@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reference test project of the specification (demo data only) -->
+    <record id="demo_project_fundraising" model="project.project">
+        <field name="name">2027 年度環境保育募款活動</field>
+        <field name="allow_gantt" eval="True"/>
+        <field name="allow_milestones" eval="True"/>
+        <field name="gantt_default_scale">week</field>
+        <field name="date_start">2027-03-01</field>
+        <field name="date">2027-06-30</field>
+    </record>
+
+    <record id="demo_milestone_launch" model="project.milestone">
+        <field name="name">活動正式上線</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="deadline">2027-04-20</field>
+    </record>
+    <record id="demo_milestone_closing" model="project.milestone">
+        <field name="name">結案報告提交</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="deadline">2027-06-04</field>
+    </record>
+    <record id="demo_task_1" model="project.task">
+        <field name="name">前期規劃</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="wbs_sequence" eval="10"/>
+    </record>
+    <record id="demo_task_1_1" model="project.task">
+        <field name="name">需求確認</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_1"/>
+        <field name="wbs_sequence" eval="10"/>
+        <field name="schedule_start">2027-03-01</field>
+        <field name="schedule_duration" eval="3"/>
+        <field name="physical_progress" eval="100"/>
+    </record>
+    <record id="demo_task_1_2" model="project.task">
+        <field name="name">預算編列</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_1"/>
+        <field name="wbs_sequence" eval="20"/>
+        <field name="schedule_start">2027-03-04</field>
+        <field name="schedule_duration" eval="5"/>
+        <field name="physical_progress" eval="60"/>
+    </record>
+    <record id="demo_task_1_3" model="project.task">
+        <field name="name">主管核定</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_1"/>
+        <field name="wbs_sequence" eval="30"/>
+        <field name="schedule_start">2027-03-11</field>
+        <field name="schedule_duration" eval="2"/>
+    </record>
+    <record id="demo_task_2" model="project.task">
+        <field name="name">宣傳製作</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="wbs_sequence" eval="20"/>
+    </record>
+    <record id="demo_task_2_1" model="project.task">
+        <field name="name">文案撰寫</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_2"/>
+        <field name="wbs_sequence" eval="10"/>
+        <field name="schedule_start">2027-03-15</field>
+        <field name="schedule_duration" eval="5"/>
+    </record>
+    <record id="demo_task_2_2" model="project.task">
+        <field name="name">視覺設計</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_2"/>
+        <field name="wbs_sequence" eval="20"/>
+        <field name="schedule_start">2027-03-17</field>
+        <field name="schedule_duration" eval="8"/>
+    </record>
+    <record id="demo_task_2_3" model="project.task">
+        <field name="name">活動網站</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_2"/>
+        <field name="wbs_sequence" eval="30"/>
+    </record>
+    <record id="demo_task_2_3_1" model="project.task">
+        <field name="name">網頁設計</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_2_3"/>
+        <field name="wbs_sequence" eval="10"/>
+        <field name="schedule_start">2027-03-22</field>
+        <field name="schedule_duration" eval="5"/>
+    </record>
+    <record id="demo_task_2_3_2" model="project.task">
+        <field name="name">前端開發</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_2_3"/>
+        <field name="wbs_sequence" eval="20"/>
+        <field name="schedule_start">2027-03-29</field>
+        <field name="schedule_duration" eval="10"/>
+    </record>
+    <record id="demo_task_2_3_3" model="project.task">
+        <field name="name">功能測試</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_2_3"/>
+        <field name="wbs_sequence" eval="30"/>
+        <field name="schedule_start">2027-04-12</field>
+        <field name="schedule_duration" eval="4"/>
+    </record>
+    <record id="demo_task_3" model="project.task">
+        <field name="name">募款活動執行</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="wbs_sequence" eval="30"/>
+    </record>
+    <record id="demo_task_3_1" model="project.task">
+        <field name="name">電子報發送</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_3"/>
+        <field name="wbs_sequence" eval="10"/>
+        <field name="schedule_start">2027-04-19</field>
+        <field name="schedule_duration" eval="1"/>
+    </record>
+    <record id="demo_task_3_2" model="project.task">
+        <field name="name">社群宣傳</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_3"/>
+        <field name="wbs_sequence" eval="20"/>
+        <field name="schedule_start">2027-04-19</field>
+        <field name="schedule_duration" eval="15"/>
+    </record>
+    <record id="demo_task_3_3" model="project.task">
+        <field name="name">活動正式上線</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_3"/>
+        <field name="wbs_sequence" eval="30"/>
+        <field name="schedule_start">2027-04-20</field>
+        <field name="schedule_duration" eval="1"/>
+        <field name="milestone_id" ref="demo_milestone_launch"/>
+    </record>
+    <record id="demo_task_4" model="project.task">
+        <field name="name">結案</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="wbs_sequence" eval="40"/>
+    </record>
+    <record id="demo_task_4_1" model="project.task">
+        <field name="name">成果統計</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_4"/>
+        <field name="wbs_sequence" eval="10"/>
+        <field name="schedule_start">2027-05-17</field>
+        <field name="schedule_duration" eval="5"/>
+    </record>
+    <record id="demo_task_4_2" model="project.task">
+        <field name="name">財務核銷</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_4"/>
+        <field name="wbs_sequence" eval="20"/>
+        <field name="schedule_start">2027-05-17</field>
+        <field name="schedule_duration" eval="10"/>
+    </record>
+    <record id="demo_task_4_3" model="project.task">
+        <field name="name">結案報告</field>
+        <field name="project_id" ref="demo_project_fundraising"/>
+        <field name="parent_id" ref="demo_task_4"/>
+        <field name="wbs_sequence" eval="30"/>
+        <field name="milestone_id" ref="demo_milestone_closing"/>
+    </record>
+</odoo>
