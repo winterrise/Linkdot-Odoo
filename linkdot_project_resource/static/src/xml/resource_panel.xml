@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="linkdot_project_resource.ResourcePanel">
+        <div class="o_lgantt_resource d-flex flex-column flex-shrink-0">
+            <div class="o_lgantt_resource_title d-flex align-items-center gap-2 px-2">
+                <i class="oi" data-icon="group" aria-hidden="true"/>
+                <strong>Resource Load</strong>
+                <span class="text-muted small text-truncate">
+                    Planned hours of the open tasks of every project, shared between the assignees, compared with their working time.
+                </span>
+                <span class="ms-auto d-flex align-items-center gap-2 small text-nowrap">
+                    <span class="o_lgantt_resource_legend o_lgantt_resource_low"/>under 80%
+                    <span class="o_lgantt_resource_legend o_lgantt_resource_high"/>80–100%
+                    <span class="o_lgantt_resource_legend o_lgantt_resource_over"/>overloaded
+                </span>
+                <button class="btn btn-link btn-sm p-0 text-muted" t-on-click="this.close" title="Close" aria-label="Close">
+                    <i class="oi" data-icon="close" aria-hidden="true"/>
+                </button>
+            </div>
+            <div class="o_lgantt_resource_body overflow-auto" t-on-wheel="this.props.onWheel">
+                <div t-if="!this.people.length" class="text-muted small px-3 py-2">
+                    No task of the chart has an assignee.
+                </div>
+                <t t-foreach="this.people" t-as="person" t-key="person.id">
+                    <div class="o_lgantt_resource_row d-flex">
+                        <div class="o_lgantt_resource_name flex-shrink-0 text-truncate px-2" t-att-style="'width:' + this.nameWidth + 'px'"
+                             t-att-title="person.name" t-out="person.name"/>
+                        <div class="o_lgantt_resource_cells flex-grow-1 position-relative overflow-hidden">
+                            <div class="position-absolute top-0 start-0 h-100"
+                                 t-att-style="'width:' + this.props.scale.width + 'px; transform: translateX(' + (-this.props.scrollLeft) + 'px)'">
+                                <t t-foreach="this.cells" t-as="cell" t-key="cell.start">
+                                    <t t-set="data" t-value="this.cell(person, cell)"/>
+                                    <div class="o_lgantt_resource_cell position-absolute h-100 text-center text-truncate"
+                                         t-att-class="data.level ? 'o_lgantt_resource_' + data.level : ''"
+                                         t-att-style="'left:' + cell.x + 'px; width:' + cell.width + 'px'"
+                                         t-att-title="data.load > 0 or data.capacity > 0 ? this.cellTitle(person, cell, data) : undefined"
+                                         t-out="cell.width >= 22 ? data.text : ''"/>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-inherit="linkdot_project_gantt.GanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_lgantt_panes')]" position="after">
+            <ResourcePanel t-if="!this.model.isEmpty and this.model.resourceOpen"
+                           model="this.model"
+                           scale="this.timelineScale"
+                           leftWidth="this.state.leftWidth"
+                           scrollLeft="this.state.scrollLeft"
+                           viewportWidth="this.state.viewportWidth"
+                           onWheel.bind="this.onResourceWheel"
+                           onClose="() => this.onToolbarAction('resource')"/>
+        </xpath>
+        <xpath expr="//GanttToolbar" position="attributes">
+            <attribute name="resourceOpen">this.model.resourceOpen</attribute>
+        </xpath>
+    </t>
+
+    <t t-inherit="linkdot_project_gantt.GanttToolbar" t-inherit-mode="extension">
+        <xpath expr="//button[contains(@t-attf-class, 'o_lgantt_btn_labels')]" position="before">
+            <button t-attf-class="btn btn-sm {{ this.props.resourceOpen ? 'btn-primary' : 'btn-secondary' }} o_lgantt_btn_resource"
+                    t-on-click="() => this.props.onAction('resource')"
+                    title="Show the workload of the assignees, across projects">
+                <i class="oi me-1" data-icon="group" aria-hidden="true"/>Resources
+            </button>
+        </xpath>
+    </t>
+</templates>
