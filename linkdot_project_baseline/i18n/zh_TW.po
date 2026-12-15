@@ -1,0 +1,398 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkdot_project_baseline
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 07:06+0000\n"
+"PO-Revision-Date: 2026-12-15 07:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkdot_project_baseline
+#: model:ir.module.module,description:base.module_linkdot_project_baseline
+msgid ""
+"\n"
+"Baselines for the Project Gantt chart (linkdot_project_gantt):\n"
+"\n"
+"* save as many named baselines of a project as needed (a snapshot of the planned dates,\n"
+"  durations and completion of every task);\n"
+"* show one of them on the timeline as a grey bar under each task;\n"
+"* optional columns: baseline start, baseline finish and finish variance in working days;\n"
+"* manage the baselines (rename, delete) from the project.\n"
+"\n"
+"Saving or deleting a baseline is reserved to project administrators.\n"
+msgstr ""
+
+#. module: linkdot_project_baseline
+#: model:ir.model.constraint,message:linkdot_project_baseline.constraint_linkdot_project_baseline_line_baseline_task_unique
+msgid "A task is saved only once in a baseline."
+msgstr "同一個任務在一份基準線中只會存一次。"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__baseline_id
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_form
+msgid "Baseline"
+msgstr "基準線"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Baseline \"%s\" saved."
+msgstr "已儲存基準線「%s」。"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Baseline %s"
+msgstr "基準線 %s"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_project_project__linkdot_baseline_count
+msgid "Baseline Count"
+msgstr "基準線數"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Baseline Finish"
+msgstr "基準完成"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Baseline Start"
+msgstr "基準開始"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_project.py:0
+#: model:ir.actions.act_window,name:linkdot_project_baseline.linkdot_project_baseline_action
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_project_project__linkdot_baseline_ids
+#: model:ir.ui.menu,name:linkdot_project_baseline.menu_linkdot_project_baselines
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_list
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_search
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.project_project_view_form_baseline
+msgid "Baselines"
+msgstr "基準線"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Cancel"
+msgstr "取消"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Compare the plan with a saved baseline"
+msgstr "將目前計畫與已儲存的基準線比較"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__create_uid
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__create_uid
+msgid "Created by"
+msgstr "建立者"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__create_date
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__create_date
+msgid "Created on"
+msgstr "建立於"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__display_name
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__display_name
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_project_project__display_name
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_project_task__display_name
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Do not show"
+msgstr "不顯示"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__duration
+msgid "Duration"
+msgstr "工期"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__finish
+msgid "Finish"
+msgstr "完成"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Finish Variance"
+msgstr "完成差異"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Finish Variance (days)"
+msgstr "完成差異（天）"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_task.py:0
+msgid "Give the baseline a name."
+msgstr "請輸入基準線名稱。"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__id
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__id
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_project_project__id
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_project_task__id
+msgid "ID"
+msgstr "識別號"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_task.py:0
+msgid "Invalid project."
+msgstr "無效的專案。"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__is_summary
+msgid "Is Summary"
+msgstr "摘要任務"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__write_uid
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__write_uid
+msgid "Last Updated by"
+msgstr "最後更新者"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__write_date
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__write_date
+msgid "Last Updated on"
+msgstr "最後更新於"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Latest baseline"
+msgstr "最新的基準線"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Manage baselines"
+msgstr "管理基準線"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Manage the baselines of"
+msgstr "管理基準線："
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__name
+msgid "Name"
+msgstr "名稱"
+
+#. module: linkdot_project_baseline
+#: model_terms:ir.actions.act_window,help:linkdot_project_baseline.linkdot_project_baseline_action
+msgid "No baseline yet"
+msgstr "還沒有基準線"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__note
+msgid "Note"
+msgstr "備註"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "On baseline"
+msgstr "與基準線相同"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_task.py:0
+msgid "Only the administrators of the project can delete a baseline."
+msgstr "只有專案管理員可以刪除基準線。"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_task.py:0
+msgid "Only the administrators of the project can save a baseline."
+msgstr "只有專案管理員可以儲存基準線。"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__progress
+msgid "Progress"
+msgstr "完成率"
+
+#. module: linkdot_project_baseline
+#: model:ir.model,name:linkdot_project_baseline.model_project_project
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__project_id
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_search
+msgid "Project"
+msgstr "專案"
+
+#. module: linkdot_project_baseline
+#: model:ir.model,name:linkdot_project_baseline.model_linkdot_project_baseline
+msgid "Project Baseline"
+msgstr "專案基準線"
+
+#. module: linkdot_project_baseline
+#: model:ir.model,name:linkdot_project_baseline.model_linkdot_project_baseline_line
+msgid "Project Baseline Task"
+msgstr "專案基準線任務"
+
+#. module: linkdot_project_baseline
+#: model:ir.module.module,shortdesc:base.module_linkdot_project_baseline
+msgid "Project Gantt Baselines"
+msgstr "專案甘特圖基準線"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Save"
+msgstr "儲存"
+
+#. module: linkdot_project_baseline
+#: model_terms:ir.actions.act_window,help:linkdot_project_baseline.linkdot_project_baseline_action
+msgid ""
+"Save a baseline from the Gantt chart of a project to compare the plan with "
+"it later."
+msgstr "在專案的甘特圖儲存基準線，之後就能拿目前的計畫來比較。"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Save a baseline of"
+msgstr "儲存基準線："
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "Save a baseline of %s"
+msgstr "儲存「%s」的基準線"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid "Save a baseline..."
+msgstr "儲存基準線..."
+
+#. module: linkdot_project_baseline
+#: model:ir.module.module,summary:base.module_linkdot_project_baseline
+msgid ""
+"Save named baselines of a project and compare the plan with them on the "
+"Project Gantt chart"
+msgstr "儲存專案的具名基準線，並在專案甘特圖上與目前計畫比較"
+
+#. module: linkdot_project_baseline
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_form
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_list
+msgid "Saved By"
+msgstr "儲存者"
+
+#. module: linkdot_project_baseline
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_form
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_list
+msgid "Saved On"
+msgstr "儲存時間"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__start
+msgid "Start"
+msgstr "開始"
+
+#. module: linkdot_project_baseline
+#: model:ir.model,name:linkdot_project_baseline.model_project_task
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline_line__task_id
+msgid "Task"
+msgstr "任務"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__line_ids
+msgid "Tasks"
+msgstr "任務"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,field_description:linkdot_project_baseline.field_linkdot_project_baseline__task_count
+msgid "Tasks Saved"
+msgstr "任務數"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/xml/baseline.xml:0
+msgid ""
+"The planned dates, durations and completion of every task of the project are saved,\n"
+"                to compare the plan with them later."
+msgstr "會儲存專案中每個任務的計畫日期、工期與完成率，之後可以拿來和計畫比較。"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_task.py:0
+msgid "This baseline no longer exists. Please reload the chart."
+msgstr "這份基準線已不存在，請重新載入甘特圖。"
+
+#. module: linkdot_project_baseline
+#. odoo-python
+#: code:addons/linkdot_project_baseline/models/project_task.py:0
+msgid "This project no longer exists. Please reload the chart."
+msgstr "這個專案已不存在，請重新載入甘特圖。"
+
+#. module: linkdot_project_baseline
+#: model:ir.model.fields,help:linkdot_project_baseline.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"在新任務標題中，使用這些關鍵字進行設定：\n"
+"\n"
+"        30h：向任務分配 30 小時\n"
+"        #標籤名稱：為任務設定標籤\n"
+"        @用戶名稱：將任務指派給用戶\n"
+"        !：將任務設為中等優先級別\n"
+"        !!：將任務設為高優先級別\n"
+"        !!!：將任務設為緊急\n"
+"\n"
+"        記得使用正確格式及順序，例如：改進配置畫面 5h #特色功能 #v16 @志明 !"
+
+#. module: linkdot_project_baseline
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_form
+msgid "Why this baseline was saved..."
+msgstr "為什麼儲存這份基準線..."
+
+#. module: linkdot_project_baseline
+#: model_terms:ir.ui.view,arch_db:linkdot_project_baseline.linkdot_project_baseline_view_form
+msgid "e.g. Original plan"
+msgstr "例如：原始計畫"
+
+#. module: linkdot_project_baseline
+#. odoo-javascript
+#: code:addons/linkdot_project_baseline/static/src/js/baseline.js:0
+msgid "working days"
+msgstr "工作天"

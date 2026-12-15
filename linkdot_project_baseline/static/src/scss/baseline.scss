@@ -1,0 +1,20 @@
+// Baselines of the Project Gantt chart
+.o_lgantt {
+    --lgantt-baseline: #9aa0a6;
+    --lgantt-baseline-summary: #5f6368;
+}
+
+.o_lgantt_baseline {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--lgantt-baseline);
+    &.o_lgantt_baseline_summary {
+        background: var(--lgantt-baseline-summary);
+    }
+}
+
+.o_lgantt_baseline_menu {
+    min-width: 260px;
+    max-height: 60vh;
+    overflow-y: auto;
+}

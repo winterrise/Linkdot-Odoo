@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- grey baseline bar under each task -->
+    <t t-inherit="linkdot_project_gantt.Timeline" t-inherit-mode="extension">
+        <xpath expr="//t[@t-call='linkdot_project_gantt.TaskBar']" position="after">
+            <t t-set="baseline" t-value="this.baselineGeometry(row)"/>
+            <div t-if="baseline" class="o_lgantt_baseline position-absolute pe-none"
+                 t-att-class="{ o_lgantt_baseline_summary: row.is_summary }"
+                 t-att-style="'left:' + baseline.x + 'px; width:' + baseline.width + 'px; top:' + (top + 27) + 'px'"/>
+        </xpath>
+    </t>
+
+    <!-- baseline menu, before the labels button -->
+    <t t-inherit="linkdot_project_gantt.GanttToolbar" t-inherit-mode="extension">
+        <xpath expr="//button[contains(@t-attf-class, 'o_lgantt_btn_labels')]" position="before">
+            <Dropdown t-if="this.props.baselineMenu and this.props.baselineMenu.available">
+                <button t-attf-class="btn btn-sm {{ this.props.baselineMenu.choice !== 'none' and this.props.baselineMenu.shownLabel ? 'btn-primary' : 'btn-secondary' }} o_lgantt_btn_baseline"
+                        title="Compare the plan with a saved baseline">
+                    Baseline<t t-if="this.props.baselineMenu.choice !== 'none' and this.props.baselineMenu.shownLabel">: <t t-out="this.props.baselineMenu.shownLabel"/></t>
+                </button>
+                <t t-set-slot="content">
+                    <div class="o_lgantt_baseline_menu py-1">
+                        <t t-set="menu" t-value="this.props.baselineMenu"/>
+                        <button class="dropdown-item d-flex align-items-center gap-2" t-on-click="() => this.props.onAction({ baseline: 'none' })">
+                            <i class="oi" t-att-class="{ invisible: menu.choice !== 'none' }" data-icon="check" aria-hidden="true"/>Do not show
+                        </button>
+                        <button class="dropdown-item d-flex align-items-center gap-2" t-att-disabled="!menu.options.length"
+                                t-on-click="() => this.props.onAction({ baseline: 'latest' })">
+                            <i class="oi" t-att-class="{ invisible: menu.choice !== 'latest' }" data-icon="check" aria-hidden="true"/>Latest baseline
+                        </button>
+                        <t t-if="menu.options.length">
+                            <div class="dropdown-divider"/>
+                            <t t-foreach="menu.options" t-as="option" t-key="option.value">
+                                <button class="dropdown-item d-flex align-items-center gap-2" t-on-click="() => this.props.onAction({ baseline: option.value })">
+                                    <i class="oi" t-att-class="{ invisible: menu.choice !== option.value }" data-icon="check" aria-hidden="true"/>
+                                    <span class="flex-grow-1 text-truncate" t-out="option.label"/>
+                                    <small class="text-muted ms-3" t-out="option.date"/>
+                                </button>
+                            </t>
+                        </t>
+                        <t t-if="menu.saveProjects.length">
+                            <div class="dropdown-divider"/>
+                            <t t-foreach="menu.saveProjects" t-as="project" t-key="project.id">
+                                <button class="dropdown-item d-flex align-items-center gap-2 o_lgantt_baseline_save" t-on-click="() => this.props.onAction({ saveBaseline: project })">
+                                    <i class="oi" data-icon="add" aria-hidden="true"/>
+                                    <t t-if="menu.saveProjects.length === 1">Save a baseline...</t>
+                                    <t t-else="">Save a baseline of <t t-out="project.name"/>...</t>
+                                </button>
+                                <button class="dropdown-item d-flex align-items-center gap-2" t-on-click="() => this.props.onAction({ manageBaselines: project })">
+                                    <i class="oi invisible" data-icon="check" aria-hidden="true"/>
+                                    <t t-if="menu.saveProjects.length === 1">Manage baselines</t>
+                                    <t t-else="">Manage the baselines of <t t-out="project.name"/></t>
+                                </button>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </Dropdown>
+        </xpath>
+    </t>
+
+    <t t-inherit="linkdot_project_gantt.GanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//GanttToolbar" position="attributes">
+            <attribute name="baselineMenu">this.model.baselineMenu</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="linkdot_project_baseline.BaselineDialog">
+        <Dialog size="'md'" title="this.props.title">
+            <label class="form-label" for="lgantt_baseline_name">Name</label>
+            <input id="lgantt_baseline_name" class="form-control" type="text" maxlength="200" t-ref="this.inputRef"
+                   t-att-value="this.state.name" t-on-input="this.onInput" t-on-keydown="this.onKeydown"/>
+            <div class="form-text">
+                The planned dates, durations and completion of every task of the project are saved,
+                to compare the plan with them later.
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-att-disabled="!this.state.name.trim() or this.state.saving" t-on-click="this.save">Save</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
