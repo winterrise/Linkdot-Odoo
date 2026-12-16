@@ -75,3 +75,23 @@ class TestWorkingCalendar(ScheduleCase):
                          [date(2027, 3, 6), date(2027, 3, 7), date(2027, 3, 13), date(2027, 3, 14)])
         self.assertEqual(wc.count_working_days(date(2027, 3, 8), date(2027, 3, 8)), 1)
         self.assertEqual(wc.count_working_days(date(2027, 3, 9), date(2027, 3, 8)), 0)
+
+    def test_shared_cache_sees_new_leaves(self):
+        """Working days are cached per transaction, but a leave added (or removed)
+        meanwhile is taken into account by the next calendar built."""
+        day = date(2027, 6, 14)  # Monday
+        self.assertTrue(WorkingCalendar(self.calendar).is_working_day(day))
+        leave = self.env['resource.calendar.leaves'].create({
+            'name': 'Cache (test)',
+            'calendar_id': self.calendar.id,
+            'date_from': datetime(2027, 6, 13, 16, 0),
+            'date_to': datetime(2027, 6, 14, 15, 59, 59),
+        })
+        self.assertFalse(WorkingCalendar(self.calendar).is_working_day(day))
+        leave.unlink()
+        self.assertTrue(WorkingCalendar(self.calendar).is_working_day(day))
+        # instances share the computed year
+        first, second = WorkingCalendar(self.calendar), WorkingCalendar(self.calendar)
+        first.is_working_day(day)
+        second.is_working_day(day)
+        self.assertIs(first._years[2027], second._years[2027])

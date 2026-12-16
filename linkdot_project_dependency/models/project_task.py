@@ -172,9 +172,18 @@ class ProjectTask(models.Model):
             trigger |= (self.depend_on_ids - predecessors_before)
         if 'dependent_ids' in vals:
             trigger |= self
+        if trigger and not (set(SCHEDULE_FIELDS) & set(vals)) and not (trigger | self)._dependency_any_scheduled():
+            # only links changed between unscheduled tasks (e.g. Odoo copying a
+            # project: the copies have no dates yet): nothing can move
+            trigger = self.browse()
         if trigger:
             trigger._dependency_push()
         return result
+
+    def _dependency_any_scheduled(self):
+        """Whether one of these tasks or of their sub-tasks has planned dates."""
+        return bool(self.sudo().with_context(active_test=False).search_count(
+            [('id', 'child_of', self.ids), ('schedule_start', '!=', False)], limit=1))
 
     # ------------------------------------------------------------------
     # Services for the Gantt chart

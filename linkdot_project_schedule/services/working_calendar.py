@@ -51,8 +51,38 @@ class WorkingCalendar:
     # ------------------------------------------------------------------
     def _working_dates_of_year(self, year):
         if year not in self._years:
-            self._years[year] = self._compute_year(year)
+            cache, key = self._shared_cache(year)
+            if cache is None:
+                self._years[year] = self._compute_year(year)
+            else:
+                if key not in cache:
+                    cache[key] = self._compute_year(year)
+                self._years[year] = cache[key]
         return self._years[year]
+
+    def _shared_cache(self, year):
+        """Cache of the years computed in this transaction (cursor), shared by the
+        instances: a batch creating or writing many tasks builds one instance per
+        record.  The key holds a signature of the calendar, its attendances and
+        the leaves, so a change of them in the transaction is taken into account."""
+        calendar = self.calendar
+        if not calendar or not isinstance(calendar.id, int):
+            return None, None
+        if getattr(self, '_signature', None) is None:
+            env = calendar.env
+            for model in ('resource.calendar', 'resource.calendar.attendance', 'resource.calendar.leaves'):
+                env[model].flush_model()
+            env.cr.execute("""
+                SELECT (SELECT write_date FROM resource_calendar WHERE id = %(id)s),
+                       (SELECT ROW(COUNT(*), MAX(id), MAX(write_date))::text
+                          FROM resource_calendar_attendance WHERE calendar_id = %(id)s),
+                       (SELECT ROW(COUNT(*), MAX(id), MAX(write_date))::text
+                          FROM resource_calendar_leaves
+                         WHERE resource_id IS NULL AND (calendar_id = %(id)s OR calendar_id IS NULL))
+            """, {'id': calendar.id})
+            self._signature = tuple(str(value) for value in env.cr.fetchone())
+        cache = calendar.env.cr.cache.setdefault('linkdot_working_years', {})
+        return cache, (calendar.id, self.tz, year, self._signature)
 
     def _compute_year(self, year):
         calendar = self.calendar

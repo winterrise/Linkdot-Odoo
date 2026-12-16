@@ -370,6 +370,25 @@ class ProjectTask(models.Model):
         )
 
     @api.model
+    def _linkdot_excel_changes(self, task, vals):
+        """``vals`` without the values ``task`` already has (an unchanged row writes nothing)."""
+        changes = {}
+        for name in ('name', 'wbs_sequence'):
+            if name in vals and vals[name] != task[name]:
+                changes[name] = vals[name]
+        if 'parent_id' in vals and (vals['parent_id'] or False) != (task.parent_id.id or False):
+            changes['parent_id'] = vals['parent_id']
+        if 'user_ids' in vals and set(vals['user_ids'][0][2]) != set(task.user_ids.ids):
+            changes['user_ids'] = vals['user_ids']
+        schedule = {name: vals[name] for name in ('schedule_start', 'schedule_duration', 'schedule_finish')
+                    if name in vals}
+        if any(value != task[name] for name, value in schedule.items()):
+            changes.update(schedule)
+        if 'physical_progress' in vals and round(vals['physical_progress'], 2) != round(task.physical_progress or 0, 2):
+            changes['physical_progress'] = vals['physical_progress']
+        return changes
+
+    @api.model
     def _linkdot_excel_apply(self, project, records, columns):
         Task = self.with_context(**{NO_PUSH: True})
         depth = lambda rec: rec['wbs'].count('.')  # noqa: E731
@@ -396,21 +415,36 @@ class ProjectTask(models.Model):
                     vals['physical_progress'] = rec['progress']
             try:
                 if rec['task']:
-                    rec['task'].with_context(**{NO_PUSH: True}).write(vals)
+                    changes = self._linkdot_excel_changes(rec['task'], vals)
+                    if changes:
+                        rec['task'].with_context(**{NO_PUSH: True}).write(changes)
                 else:
                     rec['task'] = Task.create({**vals, 'project_id': project.id})
             except (UserError, ValidationError) as error:
                 raise UserError(self.env._('Row %(row)s: %(error)s', row=rec['row'], error=error.args[0])) from error
+        has_details = hasattr(Task, '_dependency_set_details')
+        details = {}
+        if has_details:
+            existing = [rec['task'].id for rec in records if rec['links'] is not None]
+            for detail in self.env['linkdot.task.dependency'].sudo().search([('task_id', 'in', existing)]):
+                details[(detail.task_id.id, detail.depends_on_id.id)] = (detail.link_type, detail.lag)
         for rec in records:
             if rec['links'] is None:
                 continue
+            task = rec['task']
             predecessors = [(item['task'] if isinstance(item, dict) else item, link_type, lag)
                             for item, link_type, lag in rec['links']]
+            wanted = {p.id: (link_type, lag) for p, link_type, lag in predecessors}
+            current = {p.id: details.get((task.id, p.id), ('fs', 0)) for p in task.depend_on_ids}
+            if wanted == current:
+                continue
             try:
-                rec['task'].with_context(**{NO_PUSH: True}).write({
-                    'depend_on_ids': [fields.Command.set([p.id for p, _t, _l in predecessors])]})
-                if hasattr(Task, '_dependency_set_details'):
+                if set(wanted) != set(current):
+                    task.with_context(**{NO_PUSH: True}).write({
+                        'depend_on_ids': [fields.Command.set(list(wanted))]})
+                if has_details:
                     for predecessor, link_type, lag in predecessors:
-                        Task._dependency_set_details(predecessor, rec['task'], link_type, lag)
+                        if current.get(predecessor.id) != (link_type, lag):
+                            Task._dependency_set_details(predecessor, task, link_type, lag)
             except (UserError, ValidationError) as error:
                 raise UserError(self.env._('Row %(row)s: %(error)s', row=rec['row'], error=error.args[0])) from error
