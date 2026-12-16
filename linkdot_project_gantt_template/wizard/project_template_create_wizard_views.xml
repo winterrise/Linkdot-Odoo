@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_template_create_wizard_form_linkdot" model="ir.ui.view">
+        <field name="name">project.template.create.wizard.form.linkdot.gantt</field>
+        <field name="model">project.template.create.wizard</field>
+        <field name="inherit_id" ref="project.project_project_view_form_simplified_template"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_start']" position="after">
+                <field name="linkdot_template_planned" invisible="1"/>
+                <field name="linkdot_task_start" invisible="not linkdot_template_planned"
+                       required="linkdot_template_planned"/>
+                <field name="linkdot_task_finish" invisible="not linkdot_template_planned or not linkdot_task_start"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
