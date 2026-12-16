@@ -68,6 +68,22 @@ class TestDependencyPush(ScheduleCase):
         task.invalidate_recordset()
         return task.schedule_start, task.schedule_finish, task.schedule_duration
 
+    def test_links_between_unscheduled_tasks_do_not_push(self):
+        """Odoo copying a project restores the links one task at a time on copies
+        without dates: no push is computed (it used to make large copies quadratic)."""
+        from unittest.mock import patch
+        Task = type(self.env["project.task"])
+        undated = self.env["project.task"].create([{"name": "U%d" % i, "project_id": self.project.id} for i in range(3)])
+        with patch.object(Task, "_dependency_push", autospec=True) as push:
+            undated[1].depend_on_ids = [(4, undated[0].id)]
+            undated[2].dependent_ids = [(4, undated[1].id)]
+            self.project.copy()
+        push.assert_not_called()
+        # a scheduled task still pushes its successors
+        with patch.object(Task, "_dependency_push", autospec=True) as push:
+            self.tasks["1.3"].depend_on_ids = [(4, self.tasks["1.2"].id)]
+        push.assert_called()
+
     def test_link_respected_moves_nothing(self):
         self.assertEqual(self.link('1.2', '1.3'), [])
         self.assertEqual(self.dates('1.3'), (self.d('2027-03-11'), self.d('2027-03-12'), 2))

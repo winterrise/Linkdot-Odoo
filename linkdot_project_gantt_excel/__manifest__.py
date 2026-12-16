@@ -1,6 +1,6 @@
 {
     'name': 'Project Gantt Excel',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Services/Project',
     'summary': 'Export the tasks of a project to Excel and import them back',
     'description': """
